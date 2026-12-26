@@ -8,9 +8,10 @@ interface Props {
   tags: string[];
   slug: string;
   date: Date;
+  period?: string;
 }
 
-const { title, description, tags, slug, date } = Astro.props;
+const { title, description, tags, slug, date, period } = Astro.props;
 
 // Format date to YYYY/MM — locale-independent
 const y = date.getFullYear();
@@ -81,7 +82,7 @@ const formattedDate = `${y}/${m}`;
           datetime={date.toISOString().slice(0, 10)}
           class="shrink-0 font-mono text-xs text-gray-600"
         >
-          {formattedDate}
+          {period ?? formattedDate}
         </time>
       </div>
     </div>

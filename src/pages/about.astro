@@ -18,10 +18,10 @@ interface ContactLink {
 }
 
 const skillCategories: SkillCategory[] = [
-  { label: 'Engine', skills: ['Unreal Engine 5'] },
-  { label: 'Language', skills: ['C++', 'C#', 'Blueprint'] },
-  { label: 'System', skills: ['Gameplay Ability System', 'AI / Behavior Tree', 'Replication / Network', 'Animation / IK'] },
-  { label: 'Tools', skills: ['Visual Studio', 'Rider', 'Git', 'Perforce'] },
+  { label: 'Engine & Language', skills: ['Unreal Engine 5', 'C++', 'Python', 'JavaScript'] },
+  { label: 'Client', skills: ['Niagara', 'UMG', 'Slate', 'Sequencer', 'Control Rig', 'Enhanced Input', 'Replication'] },
+  { label: 'Analysis', skills: ['Unreal Insights', 'Sentry', 'cdb'] },
+  { label: 'Collaboration', skills: ['Git', 'GitLab', 'Jira', 'Confluence'] },
 ];
 
 const contactLinks: ContactLink[] = [
@@ -45,28 +45,38 @@ const contactLinks: ContactLink[] = [
   },
 ];
 
-// Career timeline data — placeholder content
-
+// Career timeline data
 const careers: Career[] = [
   {
-    period: '2024 — 현재',
-    dateFrom: '2024',
-    title: '인디 게임 개발',
-    company: 'Personal Project',
+    period: '2026.03 — 현재',
+    dateFrom: '2026-03',
+    title: '클라이언트 프로그래머 (전투파트)',
+    company: '엑스엘게임즈 — 아키에이지 크로니클',
     description:
-      '전투 액션 게임, 멀티플레이어 액션 게임 등 UE5 기반 인디 게임 개발. 기획·구현·테스트·튜닝 전 과정을 담당하며 게임 디자인 감각을 키움.',
-    skills: ['UE5', 'C++', 'Multiplayer', 'Steam'],
+      'UE5 MMO 액션 RPG의 전투 클라이언트 개발. 스킬 사용부터 타격 판정까지의 전투 로직, 네트워크 지연 보정과 동기화, 타격·카메라 연출과 전투 UI를 담당. Niagara 이펙트와 전투 성능을 최적화하고 아트팀용 에디터 툴과 QA용 전투 테스트 툴을 개발. Steam 데모 및 얼리 액세스 출시 참여.',
+    skills: ['UE5', 'C++', 'Replication', 'Niagara', 'UMG', 'Unreal Insights'],
     isCurrent: true,
   },
   {
-    period: '2021.12 — 2024.03',
-    dateFrom: '2021',
-    dateTo: '2024',
-    title: '클라이언트 프로그래머 (전투파트)',
-    company: 'Npixel — 크로노 오디세이',
+    period: '2024 — 2026',
+    dateFrom: '2024',
+    dateTo: '2026',
+    title: 'KatchTag 기획 및 개발',
+    company: '개인 프로젝트',
     description:
-      'UE5 기반 MMORPG 크로노 오디세이의 전투 시스템 개발. 스킬 시스템, 부위 타격, 락온, Foot IK, 데미지 UI, 스킬 개발툴 등 전투 관련 핵심 콘텐츠 구현.',
-    skills: ['UE5', 'C++', 'Blueprint', 'GAS'],
+      '술래잡기와 땅따먹기를 결합한 멀티플레이 액션 게임. 라운드 규칙, 스킬과 덱 강화 시스템, 벽 타기·로프 등 이동 액션을 구현하고 Steam 세션과 캐릭터 동작 동기화를 개발.',
+    skills: ['UE5', 'C++', 'Listen Server', 'Steam'],
+    isCurrent: false,
+  },
+  {
+    period: '2021.12 — 2024.03',
+    dateFrom: '2021-12',
+    dateTo: '2024-03',
+    title: '클라이언트 프로그래머 (전투파트)',
+    company: '엔픽셀 — 크로노 오디세이',
+    description:
+      'UE5 MMORPG의 전투 클라이언트 개발. 채널링 스킬과 조준·락온 시스템, 몬스터 부위별 피격 판정, 재질별 타격 연출, 체형별 Foot IK와 전투 정보 UI를 구현. 스킬 편집 및 전투 시뮬레이션 툴을 확장하고 부위 판정 데이터 생성을 자동화.',
+    skills: ['UE5', 'C++', 'Enhanced Input', 'Control Rig'],
     isCurrent: false,
   },
 ];
@@ -138,21 +148,20 @@ const careers: Career[] = [
         <!-- Bio text block -->
         <div class="flex-1 space-y-5">
           <p class="animate-on-scroll font-mono text-sm leading-relaxed text-gray-400 sm:text-base" style="transition-delay: 80ms;">
-            플레이어 시선에서 게임을 분석하고 더 큰 재미를 만들기 위해 타 직군과 끊임없이 소통하는 개발자입니다.
-            구현 직후 게임을 가장 처음 플레이하는 유저라는 책임감으로 <span class="text-gray-200">기획자와 소통</span>하며
-            게임의 밀도를 높이는 데 기여해 왔습니다.
+            <span class="text-gray-200">크로노 오디세이</span>와 <span class="text-gray-200">아키에이지 크로니클</span>에서
+            전투 클라이언트를 개발했습니다. 스킬과 타격 판정, 네트워크 동기화, 전투 연출과 UI까지
+            플레이어가 전투에서 직접 느끼는 부분을 만듭니다.
           </p>
 
           <p class="animate-on-scroll font-mono text-sm leading-relaxed text-gray-400 sm:text-base" style="transition-delay: 160ms;">
-            프로젝트 전체의 효율성을 위해 기획팀과 아트팀의 반복 업무를 줄이는
-            <span class="text-accent-light">자동화 툴과 기능</span>을 제안하고 개발합니다.
-            스킬 제작 툴 개선, Physics Body 데이터 자동 추출 등의 작업이 그 예입니다.
+            기획자와 아티스트가 스킬 연출을 편집하고 바로 확인할 수 있도록
+            <span class="text-accent-light">에디터 툴</span>도 개발합니다.
+            반복 작업과 데이터 검증을 자동화해 다른 직군의 작업 시간을 줄이는 일에 관심이 많습니다.
           </p>
 
           <p class="animate-on-scroll font-mono text-sm leading-relaxed text-gray-400 sm:text-base" style="transition-delay: 240ms;">
-            <span class="text-gray-200">UE5 기반 MMORPG에서 2년 3개월간</span> 전투 시스템 개발 실무를 쌓고,
-            이후 1년간 인디 게임 개발을 통해 '재미있는 게임'의 본질을 탐구했습니다.
-            네트워크 동기화, 서버 권한 판정 등 <span class="text-accent-light">멀티플레이어 핵심 기술</span>도 직접 경험했습니다.
+            개인 프로젝트로는 멀티플레이 액션 게임 <a href="/projects/multiplayer-action-game" class="text-accent-light underline underline-offset-4 hover:text-accent">KatchTag</a>를
+            기획부터 개발까지 진행하며 리슨 서버 환경의 이동 동기화와 Steam 세션 연동을 구현했습니다.
           </p>
         </div>
 
@@ -208,7 +217,7 @@ const careers: Career[] = [
 
               <!-- Period badge + current indicator -->
               <div class="mb-3 flex flex-wrap items-center gap-2">
-                <time datetime={career.dateTo ? `${career.dateFrom}/${career.dateTo}` : career.dateFrom} class="font-mono text-xs font-medium tracking-wide text-accent/80">
+                <time datetime={career.dateFrom} class="font-mono text-xs font-medium tracking-wide text-accent/80">
                   {career.period}
                 </time>
 

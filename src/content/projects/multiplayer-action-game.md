@@ -1,37 +1,47 @@
 ---
-title: "멀티플레이어 액션 게임"
-description: "UE5 Listen Server 기반 멀티플레이어 액션 게임. 술래잡기 + 땅따먹기 컨셉으로 네트워크 동기화, 세션, 덱빌드 시스템 등을 구현."
-tags: ["UE5", "C++", "Multiplayer", "Gameplay", "UI", "Network"]
+title: "KatchTag"
+description: "술래잡기와 땅따먹기를 결합한 리슨 서버 기반 멀티플레이 액션 게임. 이동 액션, 덱 강화 시스템과 맵 제작 툴을 구현한 개인 프로젝트."
+tags: ["UE5", "C++", "Multiplayer", "Gameplay", "Steam", "Tools"]
 date: 2024-12-01
+period: "2024 — 2026"
 featured: true
+videos:
+  - id: "jtfkLDV6-Ms"
+    title: "플레이 영상 (1분 10초)"
+  - id: "bccGWWdCS6k"
+    title: "플레이 영상 (6분 51초)"
 ---
 
 ## 프로젝트 개요
 
-UE5 Listen Server 기반의 멀티플레이어 액션 게임입니다. 술래잡기 + 땅따먹기 컨셉으로, 투사체/스킬/기믹을 이용해 술래를 잡고 발판을 점령하는 게임입니다.
+술래잡기와 땅따먹기를 결합한 멀티플레이 액션 게임입니다. 투사체와 스킬, 맵 기믹을 활용해 술래를 쫓으며 발판을 점령하고, 경기가 끝날 때 더 많은 발판을 차지한 쪽이 이깁니다. 기획과 개발 전반을 직접 진행했습니다.
 
-**YouTube**: https://youtu.be/bccGWWdCS6k
+### 이동 액션과 행동 제한
 
-### Action System
+벽 점프, 벽 타기, 벽 오르기, 로프, 슬라이딩, 대시 6종의 이동 액션을 구현했습니다.
 
-Wall Jump, Wall Run, Wall Climb, Rope, Sliding, Dash 6가지 액션을 구현했습니다. Action Component가 실행 가능 여부, 실행/중단, Action Lock을 관리하며, Enhanced Input과 네트워크 Replication/RPC를 처리합니다.
+여러 조건이 같은 동작을 제한하면 모든 조건이 풀릴 때까지 동작을 막아야 합니다. Action Lock은 제한할 동작과 원인을 한 쌍으로 기록하고, 해제할 때는 해당 원인의 횟수만 차감합니다. 남은 제한이 없을 때만 동작을 허용합니다.
 
-### Skill & Status Effect System
+### 이동 동기화
 
-DataTable 기반으로 스킬 정보(타입, 애니메이션, FX, 쿨타임 등)와 Status Effect 정보(버프/디버프 타입, 라이프타임, 머티리얼 등)를 분리 관리합니다. Skill Component와 Status Effect Component가 각각 생명주기와 FX 실행을 담당합니다.
+Replication과 RPC로 이동 상태와 벽면 방향, 로프 연결 지점을 공유해 다른 플레이어의 화면에서도 움직임을 재현합니다. 본인이 이미 처리한 상태는 `COND_SkipOwner`로 중복 전송을 막았습니다.
 
-### Deck Build System
+### 스킬과 상태 효과
 
-매 라운드 시작 시 선택하는 강화 시스템. 특수능력(Ability)과 스탯 강화(Stat Ability)로 구성되며, FName 기반으로 Stat Component의 멤버 Property를 찾아 동적으로 값을 변경합니다.
+스킬마다 필요한 애니메이션과 이펙트, 상태 효과를 데이터 테이블에서 읽습니다. 스킬과 상태 효과는 ID로 연결하고, Skill Component와 Status Effect Component가 각각의 생명주기와 연출을 관리합니다.
 
-### Network & Physics
+### 덱 강화
 
-Listen Server 환경에서 Physics Object 투척 시 서버-클라이언트 간 위치 불일치 문제를 Average Ping 기반 Release 타이밍 보정으로 해결했습니다. Steam Online Subsystem으로 세션을 관리합니다.
+매 라운드가 시작될 때 선택한 덱에 따라 캐릭터의 능력을 강화합니다. 발판을 밟을 때 발동하는 특수 능력과 점프 횟수처럼 수치가 바뀌는 스탯 강화를 서로 다른 테이블로 분리해, 한 덱에 조합할 수 있게 했습니다.
 
-### UI & Tools
+### 물리 투척 지연 보정
 
-Main Menu (Scene Capture + Render Target 실시간 애니메이션), Lobby, HUD, Setting UI를 구현하고, 맵 요소 배치 자동화를 위한 Editor Utility Widget을 개발했습니다.
+클라이언트가 투척을 입력한 뒤 서버가 물리 연산을 시작할 때까지 캐릭터가 이동하면서, 손의 위치와 물체가 날아가기 시작하는 지점이 어긋났습니다. 서버가 평균 핑을 반영해 대기 시간을 조정하고, 타이머가 끝나면 물체를 손에서 분리하도록 보정했습니다.
 
-### Gimmick & Physics Prop
+### 세션과 라운드
 
-캐릭터를 띄우거나 밀쳐내는 기믹 시스템과, 줍고 던질 수 있는 물리 물체 시스템을 구현했습니다.
+Steam Online Subsystem을 연동하고 세션 생성·탐색·시작·종료를 서브시스템으로 분리했습니다. 서버의 GameMode가 경기 진행과 승패를 판정하고, GameState가 라운드와 시간, 점수를 각 클라이언트에 공유합니다.
+
+### 애니메이션과 제작 도구
+
+공통 이동 규칙을 템플릿 애니메이션 블루프린트에 모아, 스켈레톤이 다른 캐릭터도 같은 이동 그래프를 사용합니다. 바닥 메시의 크기에 맞춰 점령 발판을 격자로 배치하는 Editor Utility Widget도 만들었습니다.

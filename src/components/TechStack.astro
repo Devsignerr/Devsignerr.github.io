@@ -17,88 +17,79 @@ interface TechCategory {
 const categories: TechCategory[] = [
   {
     id: 'engine',
-    label: 'Engine',
+    label: 'Engine & Language',
     items: [
       {
         name: 'Unreal Engine 5',
-        // Gear icon
         iconPath:
           'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm7.94-3c0-.32-.03-.63-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.63l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a6.97 6.97 0 0 0-1.62-.94l-.36-2.54A.49.49 0 0 0 14.63 3h-3.84a.49.49 0 0 0-.49.42l-.36 2.54a6.97 6.97 0 0 0-1.62.94l-2.39-.96a.49.49 0 0 0-.6.22L3.41 9.48a.49.49 0 0 0 .12.63l2.03 1.58A7.2 7.2 0 0 0 5.5 12c0 .32.03.63.07.94L3.54 14.52a.5.5 0 0 0-.12.63l1.92 3.32c.12.22.37.3.6.22l2.39-.96c.5.36 1.04.67 1.62.94l.36 2.54c.05.27.29.46.57.46h3.84c.28 0 .52-.19.57-.46l.36-2.54a6.97 6.97 0 0 0 1.62-.94l2.39.96c.23.08.48 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.63l-2.03-1.58c.04-.31.07-.62.07-.94z',
-        viewBox: '0 0 24 24',
       },
       {
-        name: 'Unity',
-        // Diamond / rhombus icon
-        iconPath: 'M12 2L2 12l10 10 10-10L12 2zm0 3.5L18.5 12 12 18.5 5.5 12 12 5.5z',
-        viewBox: '0 0 24 24',
+        name: 'C++',
+        iconPath:
+          'M8 7l-5 5 5 5M16 7l5 5-5 5M13 4l-2 16',
+      },
+      {
+        name: 'Python',
+        iconPath:
+          'M4 17V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM8 10l3 3-3 3m5 0h3',
+      },
+      {
+        name: 'JavaScript',
+        iconPath:
+          'M4 17V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM8 10l3 3-3 3m5 0h3',
       },
     ],
   },
   {
-    id: 'language',
-    label: 'Language',
+    id: 'client',
+    label: 'Client',
     items: [
       {
-        name: 'C++',
-        // Code bracket icon
+        name: 'Niagara',
         iconPath:
-          'M8 7l-5 5 5 5M16 7l5 5-5 5M13 4l-2 16',
-        viewBox: '0 0 24 24',
+          'M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83',
       },
       {
-        name: 'C#',
-        // Hash / sharp icon
+        name: 'UMG / Slate',
         iconPath:
-          'M9 5v14M15 5v14M5 9h14M5 15h14',
-        viewBox: '0 0 24 24',
+          'M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z',
       },
       {
-        name: 'Blueprint',
-        // Node graph icon
+        name: 'Sequencer / Control Rig',
         iconPath:
           'M4 12a2 2 0 1 0 4 0 2 2 0 0 0-4 0zm12-6a2 2 0 1 0 4 0 2 2 0 0 0-4 0zm0 12a2 2 0 1 0 4 0 2 2 0 0 0-4 0zM8 12h8M16 6l-6 4.5M16 18l-6-4.5',
-        viewBox: '0 0 24 24',
       },
       {
-        name: 'HLSL',
-        // Triangle / shader icon
+        name: 'Replication',
         iconPath:
-          'M12 3L2 20h20L12 3zm0 5l6 9H6l6-9z',
-        viewBox: '0 0 24 24',
+          'M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5',
       },
     ],
   },
   {
     id: 'tools',
-    label: 'Tools',
+    label: 'Analysis & Collaboration',
     items: [
       {
-        name: 'Visual Studio',
-        // Window / grid icon
-        iconPath:
-          'M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z',
-        viewBox: '0 0 24 24',
-      },
-      {
-        name: 'Git',
-        // Branch icon
-        iconPath:
-          'M6 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm0 16a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm12-12a2 2 0 1 1 0-4 2 2 0 0 1 0 4zM6 7v10M6 7c3 0 6 1 8 3s2 5 2 7',
-        viewBox: '0 0 24 24',
-      },
-      {
-        name: 'Perforce',
-        // Layers / stack icon
-        iconPath:
-          'M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5',
-        viewBox: '0 0 24 24',
-      },
-      {
-        name: 'Rider',
-        // Wrench icon
+        name: 'Unreal Insights',
         iconPath:
           'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z',
-        viewBox: '0 0 24 24',
+      },
+      {
+        name: 'Sentry / cdb',
+        iconPath:
+          'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z',
+      },
+      {
+        name: 'Git / GitLab',
+        iconPath:
+          'M6 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm0 16a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm12-12a2 2 0 1 1 0-4 2 2 0 0 1 0 4zM6 7v10M6 7c3 0 6 1 8 3s2 5 2 7',
+      },
+      {
+        name: 'Jira / Confluence',
+        iconPath:
+          'M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z',
       },
     ],
   },
@@ -107,32 +98,24 @@ const categories: TechCategory[] = [
     label: 'Specialization',
     items: [
       {
-        name: 'Gameplay',
-        // Gamepad / controller icon
+        name: 'Combat',
         iconPath:
           'M6 7h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zm2 4H6m2 0v2m-2-1h4m5-1v2m2-1h-4',
-        viewBox: '0 0 24 24',
       },
       {
-        name: 'AI',
-        // Circuit / brain icon
+        name: 'Network Sync',
         iconPath:
-          'M12 2a4 4 0 0 1 4 4v1h1a3 3 0 0 1 0 6h-1v1a4 4 0 0 1-8 0v-1H7a3 3 0 0 1 0-6h1V6a4 4 0 0 1 4-4zm-2 8H8m2 0v4m4-4h2m-2 0v4M10 10h4',
-        viewBox: '0 0 24 24',
+          'M4 12a2 2 0 1 0 4 0 2 2 0 0 0-4 0zm12-6a2 2 0 1 0 4 0 2 2 0 0 0-4 0zm0 12a2 2 0 1 0 4 0 2 2 0 0 0-4 0zM8 12h8M16 6l-6 4.5M16 18l-6-4.5',
       },
       {
-        name: 'Shader',
-        // Sparkle / star icon
+        name: 'Optimization',
         iconPath:
-          'M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83',
-        viewBox: '0 0 24 24',
+          'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm7.94-3c0-.32-.03-.63-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.63l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a6.97 6.97 0 0 0-1.62-.94l-.36-2.54A.49.49 0 0 0 14.63 3h-3.84a.49.49 0 0 0-.49.42l-.36 2.54a6.97 6.97 0 0 0-1.62.94l-2.39-.96a.49.49 0 0 0-.6.22L3.41 9.48a.49.49 0 0 0 .12.63l2.03 1.58A7.2 7.2 0 0 0 5.5 12c0 .32.03.63.07.94L3.54 14.52a.5.5 0 0 0-.12.63l1.92 3.32c.12.22.37.3.6.22l2.39-.96c.5.36 1.04.67 1.62.94l.36 2.54c.05.27.29.46.57.46h3.84c.28 0 .52-.19.57-.46l.36-2.54a6.97 6.97 0 0 0 1.62-.94l2.39.96c.23.08.48 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.63l-2.03-1.58c.04-.31.07-.62.07-.94z',
       },
       {
         name: 'Tools Dev',
-        // Terminal icon
         iconPath:
           'M4 17V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM8 10l3 3-3 3m5 0h3',
-        viewBox: '0 0 24 24',
       },
     ],
   },

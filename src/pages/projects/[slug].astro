@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, description, tags, date } = project.data;
+const { title, description, tags, date, period, videos } = project.data;
 
 // Format date to YYYY/MM — locale-independent
 const formattedDate = `${date.getFullYear()}/${String(date.getMonth() + 1).padStart(2, '0')}`;
@@ -74,37 +74,33 @@ const formattedDate = `${date.getFullYear()}/${String(date.getMonth() + 1).padSt
           datetime={date.toISOString().slice(0, 10)}
           class="font-mono text-sm text-gray-600"
         >
-          {formattedDate}
+          {period ?? formattedDate}
         </time>
       </header>
 
-      <!-- Media area — placeholder for screenshots / video -->
-      <section aria-label="미디어 영역" class="mb-12">
-        <div
-          class="relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-game border border-dark-300 bg-dark-200"
-          aria-label="미디어 placeholder — 스크린샷 또는 영상 예정"
-        >
-          <!-- Dot grid pattern overlay -->
-          <div
-            class="absolute inset-0 opacity-20"
-            style="background-image: radial-gradient(circle, rgba(99,102,241,0.4) 1px, transparent 1px); background-size: 32px 32px;"
-            aria-hidden="true"
-          ></div>
-
-          <!-- Ambient glow -->
-          <div
-            class="absolute h-48 w-48 rounded-full bg-accent/10 blur-3xl"
-            aria-hidden="true"
-          ></div>
-
-          <!-- Placeholder label -->
-          <div class="relative select-none text-center font-mono" aria-hidden="true">
-            <p class="text-4xl font-bold text-accent/20 sm:text-5xl">{"// "}</p>
-            <p class="mt-2 text-sm tracking-[0.2em] text-accent/50 uppercase">media</p>
-            <p class="mt-1 text-xs text-gray-700">screenshot / video</p>
-          </div>
-        </div>
-      </section>
+      <!-- Gameplay videos -->
+      {videos.length > 0 && (
+        <section aria-label="플레이 영상" class="mb-12 flex flex-col gap-8">
+          {videos.map((video) => (
+            <figure>
+              <iframe
+                class="aspect-video w-full rounded-game border border-dark-300 bg-dark-200"
+                src={`https://www.youtube-nocookie.com/embed/${video.id}`}
+                title={`${title} — ${video.title}`}
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="encrypted-media; picture-in-picture; fullscreen"
+                allowfullscreen
+              ></iframe>
+              <figcaption class="mt-2 font-mono text-xs text-gray-400">
+                <a href={`https://youtu.be/${video.id}`} target="_blank" rel="noopener noreferrer" class="hover:text-accent-light">
+                  {video.title} — YouTube에서 보기
+                </a>
+              </figcaption>
+            </figure>
+          ))}
+        </section>
+      )}
 
       <!-- Markdown content -->
       <section class="prose-content max-w-3xl" aria-label="프로젝트 설명">

@@ -4,13 +4,14 @@ description: "UE5 기반 싱글플레이 전투 액션 게임. Action, Skill, AI
 tags: ["UE5", "C++", "Gameplay", "AI", "Animation", "Tools"]
 date: 2024-06-01
 featured: true
+videos:
+  - id: "GHh-IlVhQBs"
+    title: "전투 플레이 영상 (5분 29초)"
 ---
 
 ## 프로젝트 개요
 
 UE5 기반의 싱글플레이 전투 액션 게임입니다. 전투의 핵심이 되는 다양한 시스템을 직접 설계하고 구현했습니다.
-
-**YouTube**: https://youtu.be/GHh-IlVhQBs
 
 ### Action System
 

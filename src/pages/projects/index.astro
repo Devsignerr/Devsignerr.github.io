@@ -55,6 +55,7 @@ const sortedProjects = allProjects.sort(
               tags={project.data.tags}
               slug={project.id.replace(/\.md$/, '')}
               date={project.data.date}
+              period={project.data.period}
             />
           </li>
         ))}

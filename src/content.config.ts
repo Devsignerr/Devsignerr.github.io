@@ -10,6 +10,8 @@ const projects = defineCollection({
     tags: z.array(z.string()),
     thumbnail: z.string().optional(),
     date: z.date(),
+    period: z.string().optional(),
+    videos: z.array(z.object({ id: z.string(), title: z.string() })).default([]),
     featured: z.boolean().default(false),
   }),
 });

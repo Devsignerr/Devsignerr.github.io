@@ -2,6 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GameGrid from '../components/GameGrid.astro';
 
+const documents = [
+  { href: '/docs/resume.pdf', label: '이력서' },
+  { href: '/docs/career.pdf', label: '경력기술서' },
+  { href: '/docs/portfolio.pdf', label: '포트폴리오' },
+];
+
 const careers = [
   { period: '2026.03 – 현재', place: '엑스엘게임즈', role: '프로그램팀 전투파트. 아키에이지 크로니클의 전투와 이펙트' },
   { period: '2024 – 2026', place: '인디 개발', role: 'KatchTag 기획과 개발 전반' },
@@ -23,12 +29,23 @@ const skills = [
 >
   <div class="wrap">
     <h1 class="sr-only">허서행 포트폴리오</h1>
-    <p class="mb-8 mt-6 max-w-[44rem] text-2xl font-bold leading-snug text-white">
+    <p class="mt-6 max-w-[44rem] text-2xl font-bold leading-snug text-white">
       크로노 오디세이와 아키에이지 크로니클에서 스킬, 타격, 동기화와 전투 연출을 맡았습니다.
     </p>
+    <!-- One bar, as wide as the first game below -->
+    <ul class="my-[100px] grid grid-cols-3 divide-x divide-[#444] overflow-hidden rounded-lg bg-[#2a2a2a] lg:w-[calc(50%-0.375rem)]">
+      {documents.map((d) => (
+        <li>
+          <a href={d.href} target="_blank" rel="noopener" class="flex items-center justify-center gap-2.5 py-4 font-bold text-white transition-colors hover:bg-[#3a3a3a] focus-visible:-outline-offset-4 sm:text-lg">
+            <svg class="hidden h-5 w-5 text-muted sm:block" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 2.5h6.5L15 6v11.5H5zM11.5 2.5V6H15M7.5 10h5M7.5 13h5" /></svg>
+            <span>{d.label}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
     <GameGrid />
 
-    <section class="home-row mt-20" aria-labelledby="career">
+    <section class="home-row mt-[120px]" aria-labelledby="career">
       <h2 id="career">경력</h2>
       <ol class="grid gap-y-6">
         {careers.map((c) => (

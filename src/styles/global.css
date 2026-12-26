@@ -4,11 +4,12 @@
 
 @layer base {
   html {
+    color-scheme: dark;
     scroll-behavior: smooth;
   }
 
   body {
-    @apply bg-paper font-sans text-ink antialiased;
+    @apply bg-canvas font-sans text-fg antialiased;
     /* Keep Korean words intact when wrapping */
     word-break: keep-all;
     overflow-wrap: break-word;
@@ -22,7 +23,7 @@
   }
 
   ::selection {
-    @apply bg-crimson text-white;
+    @apply bg-crimson text-canvas;
   }
 
   :focus-visible {

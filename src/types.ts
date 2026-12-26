@@ -1,3 +1,5 @@
+import type { ImageMetadata } from 'astro';
+
 export interface Career {
   period: string;
   dateFrom: string;
@@ -5,6 +7,9 @@ export interface Career {
   company: string;
   role: string;
   summary: string;
+  image: ImageMetadata;
+  imageAlt: string;
+  imageCredit: string;
   details: string[];
 }
 

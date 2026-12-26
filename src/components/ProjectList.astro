@@ -10,7 +10,7 @@ const projects = (await getCollection('projects')).sort((a, b) => b.data.date.ge
   {projects.map(({ id, data }, i) => (
     <li>
       <a href={`/projects/${id}`} class="group grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
-        <div class:list={['overflow-hidden bg-ink lg:col-span-8', i % 2 === 1 && 'lg:order-2']}>
+        <div class:list={['overflow-hidden bg-panel lg:col-span-8', i % 2 === 1 && 'lg:order-2']}>
           <Image
             src={data.cover}
             alt={data.coverAlt}

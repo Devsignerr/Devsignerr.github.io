@@ -27,14 +27,16 @@ const { title, description, tags, period, videos, cover, coverAlt } = project.da
       </div>
     </header>
 
-    <Image src={cover} alt={coverAlt} widths={[768, 1280, 1920]} sizes="100vw" loading="eager" class="max-h-[80svh] w-full bg-ink object-cover" />
+    <div class="wrap">
+      <Image src={cover} alt={coverAlt} widths={[768, 1280, 1920, 2496]} sizes="(min-width: 1344px) 1248px, 100vw" quality={85} loading="eager" class="w-full bg-panel" />
+    </div>
 
     <div class="prose-content wrap py-16 sm:py-28">
       <Content />
     </div>
 
     {videos.length > 0 && (
-      <section class="bg-ink py-16 text-white sm:py-24" aria-labelledby="videos">
+      <section class="bg-panel py-16 text-white sm:py-24" aria-labelledby="videos">
         <div class="wrap">
           <h2 id="videos" class="text-3xl font-extrabold sm:text-4xl">플레이 영상</h2>
           <div class:list={['mt-8 grid gap-8', videos.length > 1 && 'lg:grid-cols-2']}>
@@ -101,7 +103,7 @@ const { title, description, tags, period, videos, cover, coverAlt } = project.da
     min-width: 0;
     width: 100%;
     height: auto;
-    background: #14171a;
+    background: theme('colors.panel');
   }
 
   .prose-content > :global(p:has(img + img) img) {
@@ -112,7 +114,7 @@ const { title, description, tags, period, videos, cover, coverAlt } = project.da
   .prose-content :global(code) {
     font-size: 0.9em;
     font-weight: 600;
-    color: #b3261e;
+    color: theme('colors.crimson');
   }
 
   @media (max-width: 639px) {

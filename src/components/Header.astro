@@ -1,9 +1,4 @@
 ---
-interface Props {
-  overlay?: boolean;
-}
-
-const { overlay = false } = Astro.props;
 const links = [
   { href: '/projects', label: '프로젝트' },
   { href: '/about', label: '소개' },
@@ -11,7 +6,7 @@ const links = [
 const path = Astro.url.pathname;
 ---
 
-<header class:list={[overlay ? 'absolute inset-x-0 top-0 z-20 text-white' : 'border-b border-line']}>
+<header class="border-b border-line">
   <nav class="wrap flex h-16 items-center justify-between sm:h-20" aria-label="주 메뉴">
     <a href="/" class="py-2 text-lg font-bold tracking-tight">허서행</a>
     <ul class="flex items-center gap-6 sm:gap-9">

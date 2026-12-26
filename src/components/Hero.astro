@@ -1,45 +1,28 @@
 ---
-// Full-bleed gameplay loop captured from the combat project
 import { Image } from 'astro:assets';
-import poster from '../assets/combat/frost.jpg';
+import duel from '../assets/combat/duel.jpg';
 ---
 
-<section class="relative flex h-[100svh] min-h-[34rem] items-end overflow-hidden bg-ink text-white" aria-label="첫 화면">
-  <Image src={poster} alt="" widths={[768, 1280, 1920]} sizes="100vw" loading="eager" fetchpriority="high" class="absolute inset-0 h-full w-full object-cover" />
-  <video id="hero-video" class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500" src="/video/combat-loop.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-  <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/40" aria-hidden="true"></div>
-
-  <div class="wrap relative z-10 flex flex-col gap-8 pb-10 sm:pb-14 lg:flex-row lg:items-end lg:justify-between">
-    <div>
-      <h1 class="text-[clamp(2.6rem,7vw,6rem)] font-extrabold leading-[1.08] sm:whitespace-nowrap">
-        전투를 만드는<br />클라이언트 프로그래머
-      </h1>
-      <p class="mt-6 max-w-[38rem] text-lg leading-relaxed text-white/85 sm:text-xl">
-        허서행입니다. 크로노 오디세이와 아키에이지 크로니클에서 스킬과 타격, 동기화와 전투 연출을 개발했습니다.
-      </p>
-    </div>
-    <div class="flex shrink-0 items-center gap-5 text-sm text-white/75">
-      <a href="/projects/combat-action-game" class="py-2 underline underline-offset-4 hover:text-white">개인 프로젝트 플레이 화면</a>
-      <button id="hero-toggle" type="button" hidden class="border border-white/50 px-4 py-2 font-medium text-white hover:bg-white hover:text-ink">일시정지</button>
-    </div>
+<section class="wrap pt-14 sm:pt-24" aria-label="첫 화면">
+  <div class="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
+    <h1 class="text-[clamp(2.6rem,6vw,5.25rem)] font-extrabold leading-[1.1] lg:col-span-8">
+      전투를 만드는<br />클라이언트 프로그래머
+    </h1>
+    <p class="max-w-[34rem] text-lg leading-relaxed text-muted lg:col-span-4">
+      허서행입니다. 크로노 오디세이와 아키에이지 크로니클에서 스킬과 타격, 동기화와 전투 연출을 개발했습니다.
+    </p>
   </div>
+  <figure class="mt-10 sm:mt-14">
+    <Image
+      src={duel}
+      alt="투기장에서 방패를 든 보스와 맞붙은 기사"
+      widths={[768, 1280, 1920, 2560]}
+      sizes="(min-width: 1344px) 1248px, 100vw"
+      quality={85}
+      loading="eager"
+      fetchpriority="high"
+      class="w-full bg-panel"
+    />
+    <figcaption class="mt-3 text-sm text-muted">개인 프로젝트 <a href="/projects/combat-action-game" class="underline underline-offset-4 hover:text-crimson">전투 액션 게임</a> 플레이 화면</figcaption>
+  </figure>
 </section>
-
-<script>
-  const video = document.querySelector<HTMLVideoElement>('#hero-video')!;
-  const toggle = document.querySelector<HTMLButtonElement>('#hero-toggle')!;
-
-  toggle.hidden = false;
-  toggle.textContent = '영상 재생';
-  video.addEventListener('playing', () => {
-    video.classList.remove('opacity-0');
-    toggle.textContent = '일시정지';
-  });
-  video.addEventListener('pause', () => (toggle.textContent = '영상 재생'));
-  toggle.addEventListener('click', () => (video.paused ? video.play() : video.pause()));
-
-  // Respect reduced motion: keep the still image until the visitor presses play
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    video.play().catch(() => {});
-  }
-</script>

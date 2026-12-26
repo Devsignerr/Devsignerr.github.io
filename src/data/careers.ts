@@ -1,4 +1,6 @@
 import type { Career } from '../types';
+import archeage from '../assets/career/archeage-chronicles.jpg';
+import chrono from '../assets/career/chrono-odyssey.jpg';
 
 export const careers: Career[] = [
   {
@@ -8,6 +10,9 @@ export const careers: Career[] = [
     company: '엑스엘게임즈',
     role: '프로그램팀 전투파트, UE5 MMO 액션 RPG',
     summary: '스킬과 타격 판정, 네트워크 동기화, 전투 연출과 UI를 개발합니다. Steam 데모와 얼리 액세스 출시에 참여했습니다.',
+    image: archeage,
+    imageAlt: '아키에이지 크로니클에서 거대한 보스와 싸우는 파티',
+    imageCredit: '© XLGAMES',
     details: [
       '스킬 사용부터 타격 판정까지 전투 로직 개발 및 유지보수',
       '스킬과 투사체의 네트워크 지연 보정, 다른 플레이어의 동작과 상태 효과 동기화',
@@ -24,6 +29,9 @@ export const careers: Career[] = [
     company: '엔픽셀',
     role: '클라이언트팀 전투파트, UE5 MMORPG',
     summary: '채널링 스킬과 조준·락온, 몬스터 부위별 피격 판정을 만들고 스킬 편집 툴을 확장했습니다.',
+    image: chrono,
+    imageAlt: '크로노 오디세이에서 창을 들고 용과 마주한 전사',
+    imageCredit: '© Chrono Studio, Kakao Games',
     details: [
       '채널링 스킬과 조준·락온 시스템 개발, Enhanced Input 도입에 맞춘 스킬 입력 구조 개편',
       '몬스터 부위별 피격 판정, 재질별 타격 연출, 전투 정보 UI 개발',

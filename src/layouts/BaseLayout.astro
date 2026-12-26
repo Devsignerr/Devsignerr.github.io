@@ -8,10 +8,9 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title: string;
   description: string;
-  overlay?: boolean;
 }
 
-const { title, description, overlay = false } = Astro.props;
+const { title, description } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -34,15 +33,15 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <meta name="theme-color" content="#14171a" />
+    <meta name="theme-color" content="#0c0d0e" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
 
   <body>
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-panel focus:px-4 focus:py-2 focus:text-white">
       콘텐츠로 건너뛰기
     </a>
-    <Header overlay={overlay} />
+    <Header />
     <main id="main-content">
       <slot />
     </main>

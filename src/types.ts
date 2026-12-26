@@ -1,12 +1,11 @@
 export interface Career {
   period: string;
   dateFrom: string;
-  dateTo?: string;
-  title: string;
+  game: string;
   company: string;
-  description: string;
-  skills: string[];
-  isCurrent: boolean;
+  role: string;
+  summary: string;
+  details: string[];
 }
 
 export interface Project {

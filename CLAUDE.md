@@ -14,18 +14,18 @@
 
 ## Design Direction
 
-- **다크 테마 기본** — 깊은 다크 배경 (#0a0a0f)
-- **네온/글로우 액센트** — 인디고 계열 (#6366f1)
-- **게임 개발자다운 느낌** — 모노스페이스 폰트, 미묘한 그리드 패턴
-- **인터랙티브** — 호버 글로우, 스크롤 애니메이션
+- **플레이 화면이 중심** — 홈은 전투 영상, 프로젝트는 큰 스크린샷으로 보여준다
+- **색** — 밝은 배경 `paper`, 본문 `ink`, 포인트는 `crimson` 하나만 사용
+- **폰트** — Pretendard (자체 호스팅)
+- **절제** — 네온, 글로우, 터미널 장식, 스크롤 등장 애니메이션은 쓰지 않는다
 - **반응형 필수** — 모바일 우선
 
 ## Site Structure
 
 ```
 Pages:
-├── / (Home)          — 히어로, 하이라이트 프로젝트, 기술 스택
-├── /projects         — 프로젝트 카드 목록 (필터)
+├── / (Home)          — 전투 영상, 참여한 게임, 개인 프로젝트
+├── /projects         — 프로젝트 목록
 ├── /projects/[slug]  — 프로젝트 상세
 └── /about            — 소개, 경력, 스킬, 연락처
 ```
@@ -39,9 +39,13 @@ Pages:
 title: "프로젝트명"
 description: "한 줄 설명"
 tags: ["UE5", "C++", "Action"]
-thumbnail: "./thumbnail.webp"
+cover: "../../assets/<project>/cover.jpg"
+coverAlt: "대표 이미지 설명"
 date: 2026-01-01
-featured: true
+period: "2024 – 2026"  # 선택
+videos:               # 선택
+  - id: "유튜브 영상 ID"
+    title: "영상 제목"
 ---
 
 프로젝트 상세 설명...

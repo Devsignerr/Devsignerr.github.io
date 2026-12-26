@@ -1,99 +1,15 @@
 ---
-// Projects index page — full project grid with client-side tag filtering
-import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
-
-const allProjects = await getCollection('projects');
-
-// Sort by date descending (newest first)
-const sortedProjects = allProjects.sort(
-  (a, b) => b.data.date.getTime() - a.data.date.getTime()
-);
-
+import ProjectList from '../../components/ProjectList.astro';
 ---
 
 <BaseLayout
-  title="Projects — Game Developer Portfolio"
-  description="Unreal Engine C++ 게임 개발 프로젝트 모음. 전투 시스템, 절차적 생성, 셰이더 등 다양한 분야의 작업물."
+  title="프로젝트 | 허서행"
+  description="멀티플레이 액션 게임 KatchTag와 전투 액션 게임. 허서행이 Unreal Engine C++로 만든 개인 프로젝트."
 >
-  <!-- Page header -->
-  <section class="px-4 pb-8 pt-20 sm:px-6 lg:px-8 lg:pt-28">
-    <div class="mx-auto max-w-6xl">
-      <!-- Terminal label -->
-      <p class="mb-3 font-mono text-xs tracking-widest text-accent/60 uppercase" aria-hidden="true">
-        // all_projects
-      </p>
-
-      <h1 class="font-mono text-3xl font-bold text-gray-100 sm:text-4xl lg:text-5xl">
-        프로젝트
-      </h1>
-
-      <p class="mt-4 max-w-2xl font-mono text-sm leading-relaxed text-gray-400 sm:text-base">
-        Unreal Engine C++ 기반 게임 시스템 구현 작업물.
-      </p>
-    </div>
-  </section>
-
-  <!-- Projects section with filter -->
-  <section id="projects-list-section" class="px-4 pb-24 sm:px-6 lg:px-8">
-    <div class="mx-auto max-w-6xl">
-
-      <!-- Visually hidden heading for h1→h2→h3 hierarchy -->
-      <h2 class="sr-only">프로젝트 목록</h2>
-
-      <!-- Project card grid -->
-      <ul
-        class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
-        aria-label="프로젝트 목록"
-      >
-        {sortedProjects.map((project) => (
-          <li>
-            <ProjectCard
-              title={project.data.title}
-              description={project.data.description}
-              tags={project.data.tags}
-              slug={project.id.replace(/\.md$/, '')}
-              date={project.data.date}
-              period={project.data.period}
-            />
-          </li>
-        ))}
-      </ul>
-
-    </div>
+  <section class="wrap py-16 sm:py-24">
+    <h1 class="text-5xl font-extrabold sm:text-7xl">개인 프로젝트</h1>
+    <h2 class="sr-only">프로젝트 목록</h2>
+    <div class="mt-12 sm:mt-16"><ProjectList /></div>
   </section>
 </BaseLayout>
-
-<script>
-  // Scroll animation for project cards
-  function initProjectsScroll() {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const section = document.getElementById('projects-list-section');
-
-    if (!section || prefersReducedMotion) return;
-
-    const items = section.querySelectorAll<HTMLElement>('li');
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            (entry.target as HTMLElement).style.opacity = '1';
-            (entry.target as HTMLElement).style.transform = 'translateY(0)';
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
-    );
-
-    items.forEach((item, index) => {
-      item.style.opacity = '0';
-      item.style.transform = 'translateY(20px)';
-      item.style.transition = `opacity 0.4s ease ${index * 60}ms, transform 0.4s ease ${index * 60}ms`;
-      observer.observe(item);
-    });
-  }
-
-  document.addEventListener('astro:page-load', initProjectsScroll);
-</script>

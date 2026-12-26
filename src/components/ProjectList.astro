@@ -1,0 +1,31 @@
+---
+// Large image-led project entries, shared by the home and projects pages
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+
+const projects = (await getCollection('projects')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+
+<ul class="flex flex-col gap-20 sm:gap-28">
+  {projects.map(({ id, data }, i) => (
+    <li>
+      <a href={`/projects/${id}`} class="group grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
+        <div class:list={['overflow-hidden bg-ink lg:col-span-8', i % 2 === 1 && 'lg:order-2']}>
+          <Image
+            src={data.cover}
+            alt={data.coverAlt}
+            widths={[640, 1000, 1280]}
+            sizes="(min-width: 1024px) 66vw, 100vw"
+            class="aspect-video w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          />
+        </div>
+        <div class="lg:col-span-4">
+          <h3 class="text-4xl font-extrabold leading-tight sm:text-5xl">{data.title}</h3>
+          <p class="mt-4 text-lg leading-relaxed text-muted">{data.description}</p>
+          <p class="mt-4 text-muted">{data.tags.join(', ')}</p>
+          <p class="mt-6"><span class="link group-hover:text-crimson">자세히 보기</span></p>
+        </div>
+      </a>
+    </li>
+  ))}
+</ul>

@@ -1,273 +1,150 @@
 ---
-// Dynamic route — individual project detail page
-// Uses Astro v5 Content Layer API with render() for Markdown content
+// Project detail page: cover, videos, then Markdown laid out as heading | content columns
 import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
   return projects.map((project) => ({
-    // Strip .md suffix that glob loader includes in id
-    params: { slug: project.id.replace(/\.md$/, '') },
+    params: { slug: project.id },
     props: { project },
   }));
 }
 
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, description, tags, date, period, videos } = project.data;
-
-// Format date to YYYY/MM — locale-independent
-const formattedDate = `${date.getFullYear()}/${String(date.getMonth() + 1).padStart(2, '0')}`;
+const { title, description, tags, period, videos, cover, coverAlt } = project.data;
 ---
 
-<BaseLayout title={`${title} — Game Dev Portfolio`} description={description}>
-  <article class="px-4 pb-24 pt-20 sm:px-6 lg:px-8 lg:pt-28">
-    <div class="mx-auto max-w-4xl">
+<BaseLayout title={`${title} | 허서행`} description={description}>
+  <article>
+    <header class="wrap grid gap-6 py-12 sm:py-20 lg:grid-cols-12 lg:items-end lg:gap-10">
+      <h1 class="text-5xl font-extrabold leading-[1.05] sm:text-8xl lg:col-span-7">{title}</h1>
+      <div class="lg:col-span-5">
+        <p class="text-lg leading-relaxed">{description}</p>
+        <p class="mt-3 text-muted">{tags.join(', ')}{period && <Fragment>, {period}</Fragment>}</p>
+      </div>
+    </header>
 
-      <!-- Back link -->
-      <nav aria-label="뒤로가기">
-        <a
-          href="/projects"
-          class="group mb-10 inline-flex items-center gap-2 font-mono text-sm text-accent/70 transition-all duration-200 hover:text-accent hover:text-glow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        >
-          <svg
-            class="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-1"
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            stroke-width="2"
-            aria-hidden="true"
-          >
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-          </svg>
-          프로젝트 목록
-        </a>
-      </nav>
+    <Image src={cover} alt={coverAlt} widths={[768, 1280, 1920]} sizes="100vw" loading="eager" class="max-h-[80svh] w-full bg-ink object-cover" />
 
-      <!-- Project header -->
-      <header class="project-header mb-10">
-        <!-- Tag badges -->
-        <ul class="mb-4 flex flex-wrap gap-2" aria-label="태그">
-          {tags.map((tag) => (
-            <li>
-              <span class="inline-block rounded-game border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-xs text-accent/80">
-                {tag}
-              </span>
-            </li>
-          ))}
-        </ul>
-
-        <!-- Project title -->
-        <h1 class="mb-4 font-mono text-3xl font-bold leading-tight text-gray-100 text-glow sm:text-4xl lg:text-5xl">
-          {title}
-        </h1>
-
-        <!-- Description -->
-        <p class="mb-3 max-w-2xl font-mono text-base leading-relaxed text-gray-400 sm:text-lg">
-          {description}
-        </p>
-
-        <!-- Date -->
-        <time
-          datetime={date.toISOString().slice(0, 10)}
-          class="font-mono text-sm text-gray-600"
-        >
-          {period ?? formattedDate}
-        </time>
-      </header>
-
-      <!-- Gameplay videos -->
-      {videos.length > 0 && (
-        <section aria-label="플레이 영상" class="mb-12 flex flex-col gap-8">
-          {videos.map((video) => (
-            <figure>
-              <iframe
-                class="aspect-video w-full rounded-game border border-dark-300 bg-dark-200"
-                src={`https://www.youtube-nocookie.com/embed/${video.id}`}
-                title={`${title} — ${video.title}`}
-                loading="lazy"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allow="encrypted-media; picture-in-picture; fullscreen"
-                allowfullscreen
-              ></iframe>
-              <figcaption class="mt-2 font-mono text-xs text-gray-400">
-                <a href={`https://youtu.be/${video.id}`} target="_blank" rel="noopener noreferrer" class="hover:text-accent-light">
-                  {video.title} — YouTube에서 보기
-                </a>
-              </figcaption>
-            </figure>
-          ))}
-        </section>
-      )}
-
-      <!-- Markdown content -->
-      <section class="prose-content max-w-3xl" aria-label="프로젝트 설명">
-        <Content />
-      </section>
-
-      <!-- Bottom navigation -->
-      <footer class="mt-16 border-t border-accent/20 pt-8">
-        <a
-          href="/projects"
-          class="group inline-flex items-center gap-2 rounded-game border border-accent/40 bg-transparent px-6 py-3 font-mono text-sm font-medium text-gray-300 transition-all duration-300 hover:border-accent hover:bg-accent/10 hover:text-accent-light hover:shadow-glow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        >
-          <svg
-            class="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-1"
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            stroke-width="2"
-            aria-hidden="true"
-          >
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-          </svg>
-          프로젝트 목록으로 돌아가기
-        </a>
-      </footer>
-
+    <div class="prose-content wrap py-16 sm:py-28">
+      <Content />
     </div>
+
+    {videos.length > 0 && (
+      <section class="bg-ink py-16 text-white sm:py-24" aria-labelledby="videos">
+        <div class="wrap">
+          <h2 id="videos" class="text-3xl font-extrabold sm:text-4xl">플레이 영상</h2>
+          <div class:list={['mt-8 grid gap-8', videos.length > 1 && 'lg:grid-cols-2']}>
+            {videos.map((video) => (
+              <figure>
+                <iframe
+                  class="aspect-video w-full"
+                  src={`https://www.youtube-nocookie.com/embed/${video.id}`}
+                  title={`${title} ${video.title}`}
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="encrypted-media; picture-in-picture; fullscreen"
+                  allowfullscreen
+                ></iframe>
+                <figcaption class="mt-3">
+                  <a href={`https://youtu.be/${video.id}`} target="_blank" rel="noopener noreferrer" class="text-white/80 underline underline-offset-4 hover:text-white">
+                    {video.title}, YouTube에서 보기
+                  </a>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <p class="wrap py-14"><a href="/projects" class="link">다른 프로젝트 보기</a></p>
   </article>
 </BaseLayout>
 
 <style>
-  /*
-   * Prose styles for Markdown content — dark theme
-   * @tailwindcss/typography plugin is intentionally not used.
-   * prefers-reduced-motion: no animations on this page.
-   */
-
-  .prose-content :global(h2) {
-    margin-top: 2rem;
-    margin-bottom: 0.75rem;
-    padding-left: 0.75rem;
-    border-left: 2px solid rgba(99, 102, 241, 0.7);
-    font-family: 'JetBrains Mono', 'Fira Code', monospace;
-    font-size: 1.25rem;
-    font-weight: 700;
-    line-height: 1.4;
-    color: #e2e8f0;
-  }
-
-  .prose-content :global(h3) {
-    margin-top: 1.5rem;
-    margin-bottom: 0.5rem;
-    font-family: 'JetBrains Mono', 'Fira Code', monospace;
-    font-size: 1.1rem;
-    font-weight: 600;
-    line-height: 1.4;
-    color: #cbd5e1;
-  }
-
-  .prose-content :global(p) {
-    margin-bottom: 1rem;
-    font-family: 'JetBrains Mono', 'Fira Code', monospace;
-    font-size: 0.9rem;
+  .prose-content {
+    display: grid;
+    row-gap: 1.25rem;
+    font-size: 1.125rem;
     line-height: 1.8;
-    color: #94a3b8;
   }
 
-  .prose-content :global(ul) {
-    margin-bottom: 1rem;
-    padding-left: 0;
-    list-style: none;
+  .prose-content > :global(h2) {
+    margin-top: 3.5rem;
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 800;
+    line-height: 1.25;
   }
 
-  .prose-content :global(ul li) {
-    position: relative;
-    padding-left: 1.25rem;
-    margin-bottom: 0.4rem;
-    font-family: 'JetBrains Mono', 'Fira Code', monospace;
-    font-size: 0.9rem;
-    line-height: 1.7;
-    color: #94a3b8;
+  .prose-content > :global(h2:first-child) {
+    margin-top: 0;
   }
 
-  .prose-content :global(ul li)::before {
-    content: '▸';
-    position: absolute;
-    left: 0;
-    color: rgba(99, 102, 241, 0.7);
-    font-size: 0.75rem;
-    top: 0.2rem;
+  .prose-content > :global(p) {
+    max-width: 44rem;
   }
 
-  .prose-content :global(ol) {
-    margin-bottom: 1rem;
-    padding-left: 1.5rem;
-    list-style: decimal;
+  /* A paragraph made of images becomes an evenly split row */
+  .prose-content > :global(p:has(img)) {
+    display: flex;
+    gap: 0.75rem;
+    max-width: none;
+    margin-top: 0.75rem;
   }
 
-  .prose-content :global(ol li) {
-    margin-bottom: 0.4rem;
-    font-family: 'JetBrains Mono', 'Fira Code', monospace;
-    font-size: 0.9rem;
-    line-height: 1.7;
-    color: #94a3b8;
+  .prose-content :global(img) {
+    flex: 1 1 0;
+    min-width: 0;
+    width: 100%;
+    height: auto;
+    background: #14171a;
+  }
+
+  .prose-content > :global(p:has(img + img) img) {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
   }
 
   .prose-content :global(code) {
-    padding: 0.15em 0.4em;
-    background-color: #1e1e28;
-    border: 1px solid #2a2a38;
-    border-radius: 2px;
-    font-family: 'JetBrains Mono', 'Fira Code', monospace;
-    font-size: 0.85em;
-    color: #818cf8;
+    font-size: 0.9em;
+    font-weight: 600;
+    color: #b3261e;
   }
 
-  .prose-content :global(pre) {
-    margin-bottom: 1.25rem;
-    padding: 1rem 1.25rem;
-    background-color: #16161d;
-    border: 1px solid #2a2a38;
-    border-radius: 2px;
-    overflow-x: auto;
+  @media (max-width: 639px) {
+    .prose-content > :global(p:has(img + img + img)) {
+      flex-wrap: wrap;
+    }
+
+    .prose-content > :global(p:has(img + img + img) img) {
+      flex-basis: 40%;
+    }
   }
 
-  .prose-content :global(pre code) {
-    padding: 0;
-    background-color: transparent;
-    border: none;
-    font-size: 0.85rem;
-    color: #94a3b8;
-  }
+  @media (min-width: 1024px) {
+    .prose-content {
+      grid-template-columns: 4fr 8fr;
+      column-gap: 2.5rem;
+    }
 
-  .prose-content :global(strong) {
-    font-weight: 700;
-    color: #e2e8f0;
-  }
+    .prose-content > :global(*) {
+      grid-column: 2;
+    }
 
-  .prose-content :global(em) {
-    font-style: italic;
-    color: #94a3b8;
-  }
+    .prose-content > :global(h2) {
+      grid-column: 1;
+    }
 
-  .prose-content :global(a) {
-    color: #818cf8;
-    text-decoration: underline;
-    text-decoration-color: rgba(129, 140, 248, 0.4);
-    transition: color 0.2s, text-decoration-color 0.2s;
-  }
+    .prose-content > :global(h2 + p) {
+      margin-top: 3.5rem;
+    }
 
-  .prose-content :global(a:hover) {
-    color: #a5b4fc;
-    text-decoration-color: rgba(165, 180, 252, 0.6);
-  }
-
-  .prose-content :global(hr) {
-    margin: 2rem 0;
-    border-color: rgba(99, 102, 241, 0.2);
-  }
-
-  .prose-content :global(blockquote) {
-    margin: 1.25rem 0;
-    padding: 0.5rem 1rem;
-    border-left: 2px solid rgba(99, 102, 241, 0.4);
-    background-color: rgba(99, 102, 241, 0.05);
-    color: #64748b;
-    font-style: italic;
+    .prose-content > :global(h2:first-child + p) {
+      margin-top: 0;
+    }
   }
 </style>

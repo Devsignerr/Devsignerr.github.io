@@ -4,10 +4,13 @@ import { GitHub, TOKEN_KEY } from './github.js';
 const github = new GitHub(localStorage.getItem(TOKEN_KEY));
 const pages = [
   ['/', '홈'],
-  ['/projects', '프로젝트 목록'],
+  ['/projects/archeage-chronicles', '아키에이지 크로니클'],
+  ['/projects/chrono-odyssey', '크로노 오디세이'],
   ['/projects/multiplayer-action-game', 'KatchTag'],
   ['/projects/combat-action-game', '전투 액션 게임'],
-  ['/about', '소개'],
+  ['/projects/deaths-door', "Death's Door 모작"],
+  ['/projects/dungreed', '던그리드 모작'],
+  ['/projects/wizard-of-legend', 'Wizard of Legend 모작'],
 ];
 
 // ---------- Toolbar ----------
@@ -47,6 +50,7 @@ css.textContent = `
   [data-ed]:hover { outline: 2px dashed #58a6ff; outline-offset: 3px; }
   [data-ed]:focus { outline: 2px solid #58a6ff; outline-offset: 3px; }
   [data-ed].ed-dirty { background: rgb(88 166 255 / .25); }
+  .play { display: none; }
   img[data-ed-img] { cursor: pointer; }
   img[data-ed-img]:hover, img.ed-drop { outline: 4px solid #58a6ff; outline-offset: -4px; }`;
 document.head.append(css);
@@ -183,7 +187,7 @@ async function convert(file, path) {
   const ctx = canvas.getContext('2d');
   const png = path.endsWith('.png');
   if (!png) {
-    ctx.fillStyle = '#0c0d0e';
+    ctx.fillStyle = '#121212';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
   }
   ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);

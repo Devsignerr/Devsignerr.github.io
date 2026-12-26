@@ -1,0 +1,34 @@
+---
+// Every game on one screen: shipped titles large, the rest in a row below
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+
+const games = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const work = games.filter((g) => g.data.kind === 'work');
+const own = games.filter((g) => g.data.kind !== 'work');
+---
+
+<ul class="grid gap-x-3 gap-y-6 sm:grid-cols-2">
+  {work.map(({ id, data, filePath }) => (
+    <li data-edit-file={filePath}>
+      <a href={`/projects/${id}`} class="group block">
+        <Image src={data.cover} alt={data.coverAlt} widths={[480, 800, 1200]} sizes="(min-width: 1240px) 594px, (min-width: 640px) 50vw, 100vw" quality={85} loading="eager" class="aspect-[2/1] w-full object-cover" />
+        <h2 class="mt-2.5 text-lg font-bold group-hover:underline">{data.title}</h2>
+        <p class="text-muted">{data.summary}</p>
+      </a>
+    </li>
+  ))}
+</ul>
+<ul class="mt-7 grid gap-x-3 gap-y-4 sm:grid-cols-3 lg:grid-cols-5">
+  {own.map(({ id, data, filePath }) => (
+    <li data-edit-file={filePath}>
+      <a href={`/projects/${id}`} class="group grid grid-cols-[2fr_3fr] gap-x-3 sm:block">
+        <Image src={data.cover} alt={data.coverAlt} widths={[320, 480, 720]} sizes="(min-width: 1240px) 230px, (min-width: 640px) 33vw, 40vw" quality={85} loading="eager" class="aspect-video w-full object-cover" />
+        <div>
+          <h2 class="font-bold leading-snug group-hover:underline sm:mt-2">{data.title}</h2>
+          <p class="mt-0.5 text-sm leading-normal text-muted">{data.summary}</p>
+        </div>
+      </a>
+    </li>
+  ))}
+</ul>

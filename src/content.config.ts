@@ -1,18 +1,21 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-// Define the projects collection schema
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      description: z.string(),
+      // One line under the title on the home page
+      summary: z.string(),
+      // Paragraph under the title on the game page
+      intro: z.string().optional(),
+      order: z.number(),
+      kind: z.enum(['work', 'personal', 'study']),
       cover: image(),
       coverAlt: z.string(),
-      tags: z.array(z.string()),
-      date: z.date(),
-      period: z.string().optional(),
+      credit: z.string().optional(),
+      facts: z.array(z.object({ label: z.string(), value: z.string() })),
       videos: z.array(z.object({ id: z.string(), title: z.string() })).default([]),
     }),
 });

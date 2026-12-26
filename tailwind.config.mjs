@@ -4,11 +4,11 @@ export default {
   theme: {
     extend: {
       colors: {
-        canvas: '#0c0d0e',
-        panel: '#17191b',
-        fg: '#eceeef',
-        muted: '#a0a7ac',
-        line: '#2c3033',
+        canvas: '#121212',
+        panel: '#1e1e1e',
+        fg: '#e6e6e6',
+        muted: '#a3a3a3',
+        line: '#333333',
         crimson: '#f0523f',
       },
       fontFamily: {

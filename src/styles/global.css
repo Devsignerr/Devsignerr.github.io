@@ -9,7 +9,7 @@
   }
 
   body {
-    @apply bg-canvas font-sans text-fg antialiased;
+    @apply bg-canvas font-sans leading-[1.7] text-fg antialiased;
     /* Keep Korean words intact when wrapping */
     word-break: keep-all;
     overflow-wrap: break-word;
@@ -19,15 +19,15 @@
   h2,
   h3 {
     text-wrap: balance;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.015em;
   }
 
   ::selection {
-    @apply bg-crimson text-canvas;
+    @apply bg-fg text-canvas;
   }
 
   :focus-visible {
-    @apply outline outline-2 outline-offset-4 outline-crimson;
+    @apply outline outline-2 outline-offset-4 outline-fg;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -39,10 +39,10 @@
 
 @layer components {
   .wrap {
-    @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8 lg:px-12;
+    @apply mx-auto w-full max-w-[77.5rem] px-5;
   }
 
   .link {
-    @apply font-semibold underline decoration-crimson decoration-2 underline-offset-[6px] transition-colors hover:text-crimson;
+    @apply underline decoration-muted underline-offset-4 hover:decoration-fg;
   }
 }

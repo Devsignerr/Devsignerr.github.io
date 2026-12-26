@@ -1,43 +1,99 @@
 ---
-import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import ProjectList from '../components/ProjectList.astro';
-import { careers } from '../data/careers';
+import GameGrid from '../components/GameGrid.astro';
+
+// `title` is the heading on the game page that the row links to
+const fixes = [
+  { game: 'archeage-chronicles', title: '돌진 스킬만 타격이 늦던 문제', fix: '이동할 경로를 앞질러 계산해 서버에 먼저 보냅니다.' },
+  { game: 'archeage-chronicles', title: '품질을 낮추면 보스 장판이 안 보이던 문제', fix: '장판 이펙트를 따로 분류해 개수 제한에 걸리지 않게 했습니다.' },
+  { game: 'archeage-chronicles', title: '프레임이 떨어지면 가드가 풀리던 문제', fix: '입력 구간이 22ms뿐이라 한 프레임에 지나가 버렸습니다.' },
+  { game: 'chrono-odyssey', title: '언덕에서 빗나가던 조준', fix: '충돌체까지 같이 돌려 위아래로도 조준됩니다.' },
+  { game: 'multiplayer-action-game', title: '던진 물건이 엉뚱한 데서 날아가던 문제', fix: '평균 핑을 재서 손에서 놓는 시점을 맞췄습니다.' },
+  { game: 'multiplayer-action-game', title: '기절이 풀렸는데 스킬이 아직 막고 있을 때', fix: '움직임을 막은 원인을 하나씩 따로 셉니다.' },
+];
+const games = await getCollection('projects');
+const rows = await Promise.all(
+  fixes.map(async (f) => {
+    const game = games.find((g) => g.id === f.game)!;
+    const slug = (await render(game)).headings.find((h) => h.text === f.title)?.slug;
+    return { ...f, name: game.data.title, filePath: game.filePath, href: `/projects/${f.game}${slug ? `#${slug}` : ''}` };
+  }),
+);
+
+const careers = [
+  { period: '2026.03 – 현재', place: '엑스엘게임즈', role: '프로그램팀 전투파트. 아키에이지 크로니클의 전투와 이펙트' },
+  { period: '2024 – 2026', place: '인디 개발', role: 'KatchTag 기획과 개발 전반' },
+  { period: '2021.12 – 2024.03', place: '엔픽셀', role: '클라이언트팀 전투파트. 크로노 오디세이의 전투와 스킬 툴' },
+];
+
+const skills = [
+  { label: '언어', items: 'C++, Python, JavaScript' },
+  { label: '언리얼', items: 'Niagara, UMG, Slate, Sequencer, Control Rig, Enhanced Input, Replication' },
+  { label: '분석', items: 'Unreal Insights, Sentry, cdb' },
+  { label: '협업', items: 'Git, GitLab, Jira, Confluence' },
+];
 ---
 
 <BaseLayout
   source="src/pages/index.astro"
   title="허서행 | 게임 클라이언트 프로그래머"
-  description="크로노 오디세이와 아키에이지 크로니클에서 전투 클라이언트를 개발한 Unreal Engine C++ 프로그래머 허서행의 포트폴리오."
+  description="크로노 오디세이와 아키에이지 크로니클에서 전투를 맡은 Unreal Engine C++ 프로그래머 허서행의 포트폴리오."
 >
-  <Hero />
+  <div class="wrap">
+    <h1 class="sr-only">허서행 포트폴리오</h1>
+    <p class="mb-5">
+      크로노 오디세이와 아키에이지 크로니클에서 스킬, 타격, 동기화와 전투 연출을 맡았습니다.
+    </p>
+    <GameGrid />
 
-  <section class="wrap py-20 sm:py-32" aria-labelledby="career">
-    <h2 id="career" class="text-3xl font-extrabold sm:text-4xl">참여한 게임</h2>
-    <ol class="mt-10 grid gap-14 lg:grid-cols-2 lg:gap-10">
-      {careers.map((c) => (
-        <li data-edit-file="src/data/careers.ts">
-          <Image
-            src={c.image}
-            alt={c.imageAlt}
-            widths={[640, 960, 1280, 1920]}
-            sizes="(min-width: 1344px) 604px, (min-width: 1024px) 50vw, 100vw"
-            quality={85}
-            class="aspect-video w-full bg-panel object-cover"
-          />
-          <h3 class="mt-6 text-4xl font-extrabold leading-tight sm:text-5xl">{c.game}</h3>
-          <p class="mt-2 text-muted"><span>{c.company}</span>, <time datetime={c.dateFrom}>{c.period}</time></p>
-          <p class="mt-4 max-w-[34rem] text-lg leading-relaxed">{c.summary}</p>
-        </li>
-      ))}
-    </ol>
-    <p class="mt-10 text-sm text-muted">게임 이미지 출처: Steam 상점 페이지, © XLGAMES / © Chrono Studio, Kakao Games</p>
-    <p class="mt-8"><a href="/about" class="link">담당 업무 자세히 보기</a></p>
-  </section>
+    <section class="mt-20" aria-labelledby="fixes">
+      <h2 id="fixes" class="text-2xl font-bold">고친 문제</h2>
+      <ul class="mt-5 border-b border-line">
+        {rows.map((r) => (
+          <li class="border-t border-line">
+            <a href={r.href} class="group grid gap-x-6 py-3.5 lg:grid-cols-[5fr_6fr_2fr]">
+              <h3 class="font-bold group-hover:underline">{r.title}</h3>
+              <p>{r.fix}</p>
+              <p class="text-muted lg:text-right" data-edit-file={r.filePath}>{r.name}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
 
-  <section class="wrap pb-24 sm:pb-36" aria-labelledby="projects">
-    <h2 id="projects" class="mb-10 text-3xl font-extrabold sm:text-4xl">개인 프로젝트</h2>
-    <ProjectList />
-  </section>
+    <section class="mt-20" aria-labelledby="career">
+      <h2 id="career" class="text-2xl font-bold">경력</h2>
+      <ol class="mt-5 grid gap-x-10 gap-y-6 sm:grid-cols-3">
+        {careers.map((c) => (
+          <li>
+            <h3 class="text-lg font-bold">{c.place}</h3>
+            <p class="text-muted">{c.period}</p>
+            <p class="mt-2">{c.role}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <div class="mt-20 grid gap-x-10 gap-y-16 sm:grid-cols-3">
+      <section class="sm:col-span-2" aria-labelledby="skills">
+        <h2 id="skills" class="text-2xl font-bold">기술</h2>
+        <dl class="mt-5 grid gap-y-2">
+          {skills.map((s) => (
+            <div class="grid grid-cols-[5rem_1fr]">
+              <dt class="text-muted">{s.label}</dt>
+              <dd>{s.items}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <section aria-labelledby="education">
+        <h2 id="education" class="text-2xl font-bold">학력과 자격증</h2>
+        <ul class="mt-5 grid gap-y-2">
+          <li>홍익대학교 산업디자인과 졸업</li>
+          <li>정보처리기사</li>
+        </ul>
+      </section>
+    </div>
+  </div>
 </BaseLayout>

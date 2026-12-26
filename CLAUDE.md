@@ -14,8 +14,9 @@
 
 ## Design Direction
 
-- **플레이 화면이 중심** — 선명한 스크린샷을 본문 폭 안에서 크게 보여준다 (배경 영상과 전체 폭 확대는 쓰지 않는다)
-- **색** — 검은 배경 `canvas`, 본문 `fg`, 포인트는 `crimson` 하나만 사용
+- **첫 화면에 게임 전부** — 큰 문구와 큰 대표 사진 없이 게임 일곱 개를 바로 보여준다
+- **문제 중심의 글** — 제목은 만들거나 고친 것을 그대로 쓰고, 본문은 무엇이 문제였고 어떻게 고쳤는지 짧게 적는다
+- **색** — 검은 배경 `canvas`, 본문 `fg`, 보조 `muted`. 포인트 색은 쓰지 않는다 (`crimson`은 `/edit` 오류 표시 전용)
 - **폰트** — Pretendard (자체 호스팅)
 - **절제** — 네온, 글로우, 터미널 장식, 스크롤 등장 애니메이션은 쓰지 않는다
 - **반응형 필수** — 모바일 우선
@@ -24,10 +25,8 @@
 
 ```
 Pages:
-├── / (Home)          — 소개 문구와 대표 화면, 참여한 게임, 개인 프로젝트
-├── /projects         — 프로젝트 목록
-├── /projects/[slug]  — 프로젝트 상세
-└── /about            — 소개, 경력, 스킬, 연락처
+├── / (Home)          — 게임 목록, 고친 문제, 경력, 기술, 학력과 자격증
+└── /projects/[slug]  — 게임 상세 (회사 게임, 개인 작업, 모작 공통)
 ```
 
 ## Content Management
@@ -37,19 +36,29 @@ Pages:
 ```markdown
 ---
 title: "프로젝트명"
-description: "한 줄 설명"
-tags: ["UE5", "C++", "Action"]
+summary: "홈에서 제목 아래 나오는 한 줄"
+intro: "상세 페이지 제목 아래 소개"  # 선택
+order: 1
+kind: "work"          # work | personal | study
 cover: "../../assets/<project>/cover.jpg"
 coverAlt: "대표 이미지 설명"
-date: 2026-01-01
-period: "2024 – 2026"  # 선택
+credit: "이미지 출처"  # 선택
+facts:
+  - label: "기간"
+    value: "2024 – 2026"
 videos:               # 선택
   - id: "유튜브 영상 ID"
     title: "영상 제목"
 ---
 
-프로젝트 상세 설명...
+## 고친 문제
+
+설명과 이미지...
 ```
+
+`h2`마다 한 구역이 된다(`src/rehype-sections.mjs`). 홈의 "고친 문제"는 `src/pages/index.astro`에서 대표 여섯 개만 고른다.
+
+짧은 영상: `public/clips/`에 이미지와 같은 이름의 mp4(1280px, 10초 안팎, 소리 없음)를 넣으면 그 이미지에 재생 아이콘이 생긴다. 아이콘은 마우스를 올렸을 때만 보이고, 누르면 재생과 정지가 바뀐다.
 
 ## Development Cycle
 
@@ -60,11 +69,10 @@ videos:               # 선택
 
 ## Conventions
 
-- 컴포넌트: PascalCase (`ProjectCard.astro`)
-- 페이지: kebab-case (`about.astro`)
+- 컴포넌트: PascalCase (`GameGrid.astro`)
+- 페이지: kebab-case (`edit.astro`)
 - 스타일: Tailwind 유틸리티 우선, 커스텀 CSS 최소화
 - 이미지: Astro `<Image />` 컴포넌트, WebP 포맷
-- 타입: interface 선언 (`src/types.ts`)
 
 ## Visual Editor
 

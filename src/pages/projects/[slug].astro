@@ -1,152 +1,206 @@
 ---
-// Project detail page: cover, videos, then Markdown laid out as heading | content columns
+// Game page: video and facts first, then one section per topic
 import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import GameGrid from '../../components/GameGrid.astro';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
-  return projects.map((project) => ({
-    params: { slug: project.id },
-    props: { project },
-  }));
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
 }
 
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, description, tags, period, videos, cover, coverAlt } = project.data;
+const { title, summary, intro, facts, videos, cover, coverAlt, credit } = project.data;
+const [video] = videos;
 ---
 
-<BaseLayout source="src/pages/projects/[slug].astro" title={`${title} | 허서행`} description={description}>
-  <article data-edit-file={project.filePath}>
-    <header class="wrap grid gap-6 py-12 sm:py-20 lg:grid-cols-12 lg:items-end lg:gap-10">
-      <h1 class="text-5xl font-extrabold leading-[1.05] sm:text-8xl lg:col-span-7">{title}</h1>
-      <div class="lg:col-span-5">
-        <p class="text-lg leading-relaxed">{description}</p>
-        <p class="mt-3 text-muted">{[...tags, ...(period ? [period] : [])].map((item, n) => <Fragment>{n > 0 && ', '}<span>{item}</span></Fragment>)}</p>
-      </div>
-    </header>
-
-    <div class="wrap">
-      <Image src={cover} alt={coverAlt} widths={[768, 1280, 1920, 2496]} sizes="(min-width: 1344px) 1248px, 100vw" quality={85} loading="eager" class="w-full bg-panel" />
-    </div>
-
-    <div class="prose-content wrap py-16 sm:py-28" data-edit-body>
-      <Content />
-    </div>
-
-    {videos.length > 0 && (
-      <section class="bg-panel py-16 text-white sm:py-24" aria-labelledby="videos">
-        <div class="wrap">
-          <h2 id="videos" class="text-3xl font-extrabold sm:text-4xl">플레이 영상</h2>
-          <div class:list={['mt-8 grid gap-8', videos.length > 1 && 'lg:grid-cols-2']}>
-            {videos.map((video) => (
-              <figure>
-                <iframe
-                  class="aspect-video w-full"
-                  src={`https://www.youtube-nocookie.com/embed/${video.id}`}
-                  title={`${title} ${video.title}`}
-                  loading="lazy"
-                  referrerpolicy="strict-origin-when-cross-origin"
-                  allow="encrypted-media; picture-in-picture; fullscreen"
-                  allowfullscreen
-                ></iframe>
-                <figcaption class="mt-3">
-                  <a href={`https://youtu.be/${video.id}`} target="_blank" rel="noopener noreferrer" class="text-white/80 underline underline-offset-4 hover:text-white">
-                    <span>{video.title}</span>, <span>YouTube에서 보기</span>
-                  </a>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+<BaseLayout source="src/pages/projects/[slug].astro" title={`${title} | 허서행`} description={summary}>
+  <article data-edit-file={project.filePath} class="wrap">
+    <div class="grid gap-x-10 gap-y-6 lg:grid-cols-[1fr_2fr]">
+      <div class="lg:order-2">
+        <div class="relative" data-video={video?.id} data-title={video && `${title} ${video.title}`}>
+          <Image src={cover} alt={coverAlt} widths={[640, 960, 1280, 1600]} sizes="(min-width: 1240px) 774px, 100vw" quality={85} loading="eager" class="aspect-video w-full object-cover" />
+          {video && (
+            <button type="button" class="play" aria-label={`영상 재생: ${video.title}`}></button>
+          )}
         </div>
-      </section>
-    )}
+        {credit && <p class="mt-2 text-sm text-muted">{credit}</p>}
+      </div>
+      <div>
+        <h1 class="text-3xl font-bold leading-tight">{title}</h1>
+        {intro && <p class="mt-4">{intro}</p>}
+        <dl class="mt-5">
+          {facts.map((f) => (
+            <div class="grid grid-cols-[5rem_1fr] border-t border-line py-2.5">
+              <dt class="text-muted">{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+          {videos.length > 0 && (
+            <div class="grid grid-cols-[5rem_1fr] border-t border-line py-2.5">
+              <dt class="text-muted">YouTube</dt>
+              <dd>{videos.map((v) => <a href={`https://youtu.be/${v.id}`} target="_blank" rel="noopener noreferrer" class="link block w-fit">{v.title}</a>)}</dd>
+            </div>
+          )}
+        </dl>
+      </div>
+    </div>
 
-    <p class="wrap py-14"><a href="/projects" class="link">다른 프로젝트 보기</a></p>
+    <div class="article mt-14" data-edit-body><Content /></div>
   </article>
+
+  <nav class="wrap mt-20" aria-label="다른 게임"><GameGrid /></nav>
 </BaseLayout>
 
-<style>
-  .prose-content {
+<script>
+  // Load the YouTube player only when asked; in edit mode a click replaces the image instead
+  const box = document.querySelector<HTMLElement>('[data-video]');
+  box?.querySelector('button')?.addEventListener('click', () => {
+    if (sessionStorage.getItem('site-editor-on')) return;
+    const frame = document.createElement('iframe');
+    frame.src = `https://www.youtube-nocookie.com/embed/${box.dataset.video}?autoplay=1`;
+    frame.title = box.dataset.title ?? '';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.className = 'aspect-video w-full';
+    box.replaceChildren(frame);
+    frame.focus();
+  });
+
+  // Short clips load on the first click; after that a click pauses or resumes
+  for (const clip of document.querySelectorAll<HTMLElement>('[data-clip]')) {
+    const button = clip.querySelector('button')!;
+    let video: HTMLVideoElement | undefined;
+    let idle = 0;
+    button.addEventListener('click', () => {
+      if (sessionStorage.getItem('site-editor-on')) return;
+      if (!video) {
+        const img = clip.querySelector('img')!;
+        video = document.createElement('video');
+        Object.assign(video, { src: clip.dataset.clip, poster: img.currentSrc, muted: true, loop: true, playsInline: true });
+        video.addEventListener('play', () => clip.classList.add('playing'));
+        video.addEventListener('pause', () => clip.classList.remove('playing'));
+        img.replaceWith(video);
+      }
+      if (video.paused) video.play();
+      else video.pause();
+    });
+    // While playing, the pause icon shows only when the mouse moves
+    clip.addEventListener('pointermove', () => {
+      clip.classList.add('moving');
+      clearTimeout(idle);
+      idle = window.setTimeout(() => clip.classList.remove('moving'), 1000);
+    });
+  }
+</script>
+
+<style is:global>
+  .article section {
     display: grid;
-    row-gap: 1.25rem;
-    font-size: 1.125rem;
-    line-height: 1.8;
+    gap: 1rem 2.5rem;
+    padding: 1.75rem 0;
+    border-top: 1px solid theme('colors.line');
   }
 
-  .prose-content > :global(h2) {
-    margin-top: 3.5rem;
-    font-size: clamp(1.75rem, 3vw, 2.25rem);
-    font-weight: 800;
-    line-height: 1.25;
+  .article h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.45;
+    scroll-margin-top: 1.5rem;
   }
 
-  .prose-content > :global(h2:first-child) {
-    margin-top: 0;
+  .article .text > p {
+    max-width: 42rem;
   }
 
-  .prose-content > :global(p) {
-    max-width: 44rem;
-  }
-
-  /* A paragraph made of images becomes an evenly split row */
-  .prose-content > :global(p:has(img)) {
-    display: flex;
-    gap: 0.75rem;
-    max-width: none;
+  .article .text > * + * {
     margin-top: 0.75rem;
   }
 
-  .prose-content :global(img) {
-    flex: 1 1 0;
-    min-width: 0;
-    width: 100%;
-    height: auto;
-    background: theme('colors.panel');
+  .article .media,
+  .article .media p {
+    display: grid;
+    gap: 0.5rem;
   }
 
-  .prose-content > :global(p:has(img + img) img) {
+  .article .media p {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+
+  /* The height cap keeps small captures from being blown up */
+  .article .media img {
+    width: 100%;
+    height: auto;
+    max-height: 28rem;
+    object-fit: contain;
+    object-position: left;
+  }
+
+  .article .media p > img:not(:only-child) {
+    height: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
   }
 
-  .prose-content :global(code) {
-    font-size: 0.9em;
-    font-weight: 600;
-    color: theme('colors.crimson');
+  .article .clip {
+    position: relative;
+    display: block;
   }
 
-  @media (max-width: 639px) {
-    .prose-content > :global(p:has(img + img + img)) {
-      flex-wrap: wrap;
-    }
+  .article .clip video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
 
-    .prose-content > :global(p:has(img + img + img) img) {
-      flex-basis: 40%;
+  .play {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    cursor: pointer;
+  }
+
+  .play::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 4.5rem;
+    height: 4.5rem;
+    margin: auto;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 0.7) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M8.5 6v12l10-6z'/%3E%3C/svg%3E") center / 2.75rem no-repeat;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  .playing .play::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M7 6h3.5v12H7zM13.5 6H17v12h-3.5z'/%3E%3C/svg%3E");
+  }
+
+  :not(.playing) > .play:hover::before,
+  :not(.playing) > .play:focus-visible::before,
+  .playing.moving .play::before {
+    opacity: 1;
+  }
+
+  /* Touch screens have no hover, so the icon stays until the clip plays */
+  @media (hover: none) {
+    :not(.playing) > .play::before {
+      opacity: 1;
     }
+  }
+
+  .article code {
+    font-size: 0.9em;
   }
 
   @media (min-width: 1024px) {
-    .prose-content {
-      grid-template-columns: 4fr 8fr;
-      column-gap: 2.5rem;
-    }
-
-    .prose-content > :global(*) {
-      grid-column: 2;
-    }
-
-    .prose-content > :global(h2) {
-      grid-column: 1;
-    }
-
-    .prose-content > :global(h2 + p) {
-      margin-top: 3.5rem;
-    }
-
-    .prose-content > :global(h2:first-child + p) {
-      margin-top: 0;
+    .article section {
+      grid-template-columns: 1fr 2fr;
     }
   }
 </style>

@@ -17,8 +17,8 @@ const { Content } = await render(project);
 const { title, description, tags, period, videos, cover, coverAlt } = project.data;
 ---
 
-<BaseLayout title={`${title} | 허서행`} description={description}>
-  <article data-edit-file={import.meta.env.DEV ? project.filePath : undefined}>
+<BaseLayout source="src/pages/projects/[slug].astro" title={`${title} | 허서행`} description={description}>
+  <article data-edit-file={project.filePath}>
     <header class="wrap grid gap-6 py-12 sm:py-20 lg:grid-cols-12 lg:items-end lg:gap-10">
       <h1 class="text-5xl font-extrabold leading-[1.05] sm:text-8xl lg:col-span-7">{title}</h1>
       <div class="lg:col-span-5">
@@ -31,7 +31,7 @@ const { title, description, tags, period, videos, cover, coverAlt } = project.da
       <Image src={cover} alt={coverAlt} widths={[768, 1280, 1920, 2496]} sizes="(min-width: 1344px) 1248px, 100vw" quality={85} loading="eager" class="w-full bg-panel" />
     </div>
 
-    <div class="prose-content wrap py-16 sm:py-28" data-edit-body={import.meta.env.DEV ? true : undefined}>
+    <div class="prose-content wrap py-16 sm:py-28" data-edit-body>
       <Content />
     </div>
 

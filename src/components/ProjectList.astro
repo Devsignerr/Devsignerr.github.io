@@ -6,9 +6,9 @@ import { Image } from 'astro:assets';
 const projects = (await getCollection('projects')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 ---
 
-<ul class="flex flex-col gap-20 sm:gap-28">
+<ul data-edit-file="src/components/ProjectList.astro" class="flex flex-col gap-20 sm:gap-28">
   {projects.map(({ id, data, filePath }, i) => (
-    <li data-edit-file={import.meta.env.DEV ? filePath : undefined}>
+    <li data-edit-file={filePath}>
       <a href={`/projects/${id}`} class="group grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
         <div class:list={['overflow-hidden bg-panel lg:col-span-8', i % 2 === 1 && 'lg:order-2']}>
           <Image

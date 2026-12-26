@@ -8,9 +8,11 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title: string;
   description: string;
+  source?: string;
+  noindex?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, source, noindex = false } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -21,6 +23,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonicalURL} />
 
     <meta property="og:title" content={title} />
@@ -42,9 +45,13 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       콘텐츠로 건너뛰기
     </a>
     <Header />
-    <main id="main-content">
+    <main id="main-content" data-edit-file={source}>
       <slot />
     </main>
     <Footer />
+    <script>
+      // The editor is downloaded only in a browser where the owner signed in at /edit
+      if (localStorage.getItem('site-editor-token') && !location.pathname.startsWith('/edit')) import('../editor/client.js');
+    </script>
   </body>
 </html>

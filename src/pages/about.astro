@@ -13,6 +13,7 @@ const skills = [
 ---
 
 <BaseLayout
+  source="src/pages/about.astro"
   title="소개 | 허서행"
   description="전투 클라이언트 프로그래머 허서행의 경력과 사용 기술. 엑스엘게임즈 아키에이지 크로니클, 엔픽셀 크로노 오디세이."
 >
@@ -34,7 +35,7 @@ const skills = [
     <h2 id="career" class="text-3xl font-extrabold sm:text-4xl">경력</h2>
     <ol class="mt-8 border-t-2 border-fg">
       {careers.map((c) => (
-        <li data-edit-file={import.meta.env.DEV ? 'src/data/careers.ts' : undefined} class="grid gap-6 border-b border-line py-10 lg:grid-cols-12 lg:gap-10">
+        <li data-edit-file="src/data/careers.ts" class="grid gap-6 border-b border-line py-10 lg:grid-cols-12 lg:gap-10">
           <div class="lg:col-span-5">
             <h3 class="text-3xl font-extrabold leading-tight sm:text-4xl">{c.game}</h3>
             <p class="mt-3 font-semibold"><span>{c.company}</span>, <time datetime={c.dateFrom}>{c.period}</time></p>

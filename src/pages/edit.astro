@@ -1,0 +1,60 @@
+---
+// Sign-in page for the site owner
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const tokenUrl =
+  'https://github.com/settings/personal-access-tokens/new?' +
+  new URLSearchParams({ name: 'portfolio-editor', description: 'devsignerr.github.io 수정용', target_name: 'Devsignerr', expires_in: '366', contents: 'write' });
+---
+
+<BaseLayout title="사이트 수정 | 허서행" description="사이트 주인 전용 로그인 화면" noindex>
+  <section class="wrap max-w-[44rem] py-16 sm:py-24">
+    <h1 class="text-4xl font-extrabold sm:text-5xl">사이트 수정</h1>
+    <p class="mt-4 text-lg text-muted">주인만 쓸 수 있습니다. 열쇠는 처음 한 번만 넣으면 됩니다.</p>
+
+    <form id="login" class="mt-10">
+      <label for="token" class="block text-lg font-semibold">수정용 열쇠</label>
+      <input id="token" type="password" required autocomplete="off" spellcheck="false" placeholder="github_pat_…" class="mt-3 block h-14 w-full border border-muted bg-panel px-4 text-lg text-fg placeholder:text-muted" />
+      <button class="mt-4 h-14 w-full bg-fg text-lg font-bold text-canvas hover:bg-white disabled:opacity-50">수정 시작</button>
+      <p id="result" role="status" class="mt-4 min-h-7 text-crimson"></p>
+    </form>
+
+    <h2 class="mt-10 text-2xl font-extrabold">열쇠가 없다면</h2>
+    <ol class="mt-4 list-decimal space-y-3 pl-6 text-lg leading-relaxed marker:text-muted">
+      <li><a class="link" href={tokenUrl} target="_blank" rel="noopener noreferrer">GitHub 열쇠 만들기</a>를 엽니다.</li>
+      <li><strong>Repository access</strong>에서 <strong>Only select repositories</strong>를 누르고 <strong>Devsignerr.github.io</strong>를 고릅니다.</li>
+      <li>맨 아래 <strong>Generate token</strong>을 누릅니다.</li>
+      <li><strong>github_pat_</strong>으로 시작하는 글자를 복사해 위 칸에 붙여 넣습니다.</li>
+    </ol>
+    <p class="mt-6 text-muted">열쇠는 이 브라우저에만 저장됩니다. 다른 사람에게 보여 주지 말고, 공용 PC에서는 다 쓴 뒤 로그아웃하세요.</p>
+  </section>
+</BaseLayout>
+
+<script>
+  import { GitHub, TOKEN_KEY } from '../editor/github.js';
+
+  const form = document.querySelector<HTMLFormElement>('#login')!;
+  const input = document.querySelector<HTMLInputElement>('#token')!;
+  const button = form.querySelector('button')!;
+  const result = document.querySelector<HTMLElement>('#result')!;
+
+  // Already signed in
+  if (localStorage.getItem(TOKEN_KEY)) location.replace('/');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    button.disabled = true;
+    result.textContent = '확인하는 중';
+    try {
+      const token = input.value.trim();
+      const github = new GitHub(token);
+      // Creating an unused blob proves the token can write, without changing the site
+      await github.api('/git/blobs', { method: 'POST', body: { content: 'ok', encoding: 'utf-8' } });
+      localStorage.setItem(TOKEN_KEY, token);
+      location.href = '/';
+    } catch (error) {
+      result.textContent = error instanceof TypeError ? '인터넷 연결과 열쇠를 확인해 주세요.' : (error as Error).message.replace('로그아웃한 뒤 새 열쇠를', '새 열쇠를');
+      button.disabled = false;
+    }
+  });
+</script>

@@ -23,14 +23,6 @@ function all(regex, text, group = 0) {
   });
 }
 
-/** Offset of a 1-based "line:column" position. */
-function offsetOf(text, loc) {
-  const [line, column] = loc.split(':').map(Number);
-  let offset = 0;
-  for (let i = 1; i < line; i++) offset = text.indexOf('\n', offset) + 1;
-  return offset + column - 1;
-}
-
 /** A string literal that holds exactly this text, e.g. title: "KatchTag". */
 function findLiteral(text, value) {
   const hits = [`'`, `"`].flatMap((q) => {
@@ -40,13 +32,11 @@ function findLiteral(text, value) {
   return hits.length === 1 ? hits[0] : null;
 }
 
-/** Text written directly in an .astro template, right after the element's opening tag. */
-function findTemplate(text, { value, loc, tag }) {
-  const from = Math.max(0, offsetOf(text, loc) - 1);
-  const close = text.indexOf(`</${tag}`, from);
-  const segment = text.slice(from, close < 0 ? undefined : close);
-  const hit = all(new RegExp(`(?<![\\w'"])${loose(value)}(?![\\w'"])`, 'g'), segment)[0];
-  return hit ? { start: from + hit.start, end: from + hit.end, kind: 'html' } : null;
+/** Text written directly between tags or expressions in an .astro template. */
+function findTemplate(text, value) {
+  const head = text.match(/^---\n[\s\S]*?\n---\n/)?.[0].length ?? 0;
+  const hits = all(new RegExp(`(?<=[>}]\\s*)(${loose(value)})(?=\\s*[<{])`, 'g'), text.slice(head), 1);
+  return hits.length === 1 ? { start: head + hits[0].start, end: head + hits[0].end, kind: 'html' } : null;
 }
 
 /** Text in a Markdown body; `nth` picks between identical texts. */
@@ -62,19 +52,16 @@ function findMarkdown(text, { value, tag, whole, nth = 0 }) {
   return hit ? { ...hit, kind: 'md' } : null;
 }
 
+/** `item.files` lists candidate files, nearest first. `read` returns a file's text. */
 export function locate(read, item) {
   if (item.body) {
-    const hit = findMarkdown(read(item.hint), item);
-    return hit && { file: item.hint, ...hit };
+    const hit = findMarkdown(read(item.files[0]), item);
+    return hit && { file: item.files[0], ...hit };
   }
-  if (item.file && item.loc) {
-    const text = read(item.file);
-    const hit = findTemplate(text, item) ?? findLiteral(text, item.value);
-    if (hit) return { file: item.file, ...hit };
-  }
-  if (item.hint) {
-    const hit = findLiteral(read(item.hint), item.value);
-    if (hit) return { file: item.hint, ...hit };
+  for (const file of item.files) {
+    const text = read(file);
+    const hit = findLiteral(text, item.value) ?? (file.endsWith('.astro') ? findTemplate(text, item.value) : null);
+    if (hit) return { file, ...hit };
   }
   return null;
 }

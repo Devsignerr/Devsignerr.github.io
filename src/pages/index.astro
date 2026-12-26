@@ -7,6 +7,7 @@ import { careers } from '../data/careers';
 ---
 
 <BaseLayout
+  source="src/pages/index.astro"
   title="허서행 | 게임 클라이언트 프로그래머"
   description="크로노 오디세이와 아키에이지 크로니클에서 전투 클라이언트를 개발한 Unreal Engine C++ 프로그래머 허서행의 포트폴리오."
 >
@@ -16,7 +17,7 @@ import { careers } from '../data/careers';
     <h2 id="career" class="text-3xl font-extrabold sm:text-4xl">참여한 게임</h2>
     <ol class="mt-10 grid gap-14 lg:grid-cols-2 lg:gap-10">
       {careers.map((c) => (
-        <li data-edit-file={import.meta.env.DEV ? 'src/data/careers.ts' : undefined}>
+        <li data-edit-file="src/data/careers.ts">
           <Image
             src={c.image}
             alt={c.imageAlt}

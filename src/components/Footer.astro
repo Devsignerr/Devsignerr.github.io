@@ -1,4 +1,5 @@
 ---
+const email = 'saint5944@naver.com';
 const links = [
   { href: 'https://github.com/Devsignerr', label: 'GitHub' },
   { href: 'https://youtu.be/GHh-IlVhQBs', label: 'YouTube' },
@@ -10,10 +11,10 @@ const links = [
     <div>
       <p class="text-white/70">메일로 연락해 주세요.</p>
       <a
-        href="mailto:saint5944@naver.com"
+        href={`mailto:${email}`}
         class="mt-3 inline-block text-2xl font-bold tracking-tight underline decoration-white/30 decoration-2 underline-offset-8 hover:decoration-white sm:text-5xl"
       >
-        saint5944@naver.com
+        {email}
       </a>
     </div>
     <ul class="flex gap-8">

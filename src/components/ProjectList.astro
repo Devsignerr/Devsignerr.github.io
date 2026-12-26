@@ -7,8 +7,8 @@ const projects = (await getCollection('projects')).sort((a, b) => b.data.date.ge
 ---
 
 <ul class="flex flex-col gap-20 sm:gap-28">
-  {projects.map(({ id, data }, i) => (
-    <li>
+  {projects.map(({ id, data, filePath }, i) => (
+    <li data-edit-file={import.meta.env.DEV ? filePath : undefined}>
       <a href={`/projects/${id}`} class="group grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
         <div class:list={['overflow-hidden bg-panel lg:col-span-8', i % 2 === 1 && 'lg:order-2']}>
           <Image
@@ -22,7 +22,7 @@ const projects = (await getCollection('projects')).sort((a, b) => b.data.date.ge
         <div class="lg:col-span-4">
           <h3 class="text-4xl font-extrabold leading-tight sm:text-5xl">{data.title}</h3>
           <p class="mt-4 text-lg leading-relaxed text-muted">{data.description}</p>
-          <p class="mt-4 text-muted">{data.tags.join(', ')}</p>
+          <p class="mt-4 text-muted">{data.tags.map((tag, n) => <Fragment>{n > 0 && ', '}<span>{tag}</span></Fragment>)}</p>
           <p class="mt-6"><span class="link group-hover:text-crimson">자세히 보기</span></p>
         </div>
       </a>

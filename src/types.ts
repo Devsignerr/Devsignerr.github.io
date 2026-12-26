@@ -9,7 +9,6 @@ export interface Career {
   summary: string;
   image: ImageMetadata;
   imageAlt: string;
-  imageCredit: string;
   details: string[];
 }
 

@@ -16,7 +16,7 @@ import { careers } from '../data/careers';
     <h2 id="career" class="text-3xl font-extrabold sm:text-4xl">참여한 게임</h2>
     <ol class="mt-10 grid gap-14 lg:grid-cols-2 lg:gap-10">
       {careers.map((c) => (
-        <li>
+        <li data-edit-file={import.meta.env.DEV ? 'src/data/careers.ts' : undefined}>
           <Image
             src={c.image}
             alt={c.imageAlt}
@@ -26,12 +26,12 @@ import { careers } from '../data/careers';
             class="aspect-video w-full bg-panel object-cover"
           />
           <h3 class="mt-6 text-4xl font-extrabold leading-tight sm:text-5xl">{c.game}</h3>
-          <p class="mt-2 text-muted">{c.company}, <time datetime={c.dateFrom}>{c.period}</time></p>
+          <p class="mt-2 text-muted"><span>{c.company}</span>, <time datetime={c.dateFrom}>{c.period}</time></p>
           <p class="mt-4 max-w-[34rem] text-lg leading-relaxed">{c.summary}</p>
         </li>
       ))}
     </ol>
-    <p class="mt-10 text-sm text-muted">게임 이미지 출처: Steam 상점 페이지, {careers.map((c) => c.imageCredit).join(' / ')}</p>
+    <p class="mt-10 text-sm text-muted">게임 이미지 출처: Steam 상점 페이지, © XLGAMES / © Chrono Studio, Kakao Games</p>
     <p class="mt-8"><a href="/about" class="link">담당 업무 자세히 보기</a></p>
   </section>
 

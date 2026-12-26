@@ -65,3 +65,9 @@ videos:               # 선택
 - 스타일: Tailwind 유틸리티 우선, 커스텀 CSS 최소화
 - 이미지: Astro `<Image />` 컴포넌트, WebP 포맷
 - 타입: interface 선언 (`src/types.ts`)
+
+## Visual Editor
+
+- `edit.bat` 실행 → 개발 서버 화면에서 글자와 이미지를 바로 수정 (`editor/`, 공개 빌드에는 포함되지 않음)
+- 화면의 글자를 원본과 연결하려면 문자열을 `join`이나 템플릿으로 합치지 말고 `<span>`으로 나눠 출력한다
+- 데이터 파일에서 온 글자는 상위 요소에 `data-edit-file`을 지정한다

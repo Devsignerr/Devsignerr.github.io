@@ -1,4 +1,4 @@
-// Group each h2 and what follows into a section: text on one side, images on the other.
+// Lay out a game page: h2 opens a chapter and h3 a topic.
 // An image gets a play button when public/clips/<same name>.mp4 exists.
 import { existsSync } from 'node:fs';
 
@@ -15,22 +15,41 @@ function withClip(img) {
   return clip;
 }
 
+/** Split nodes into groups that each start at the given heading level. */
+function split(nodes, level) {
+  const groups = [];
+  for (const node of nodes) {
+    if (node.tagName === level || !groups.length) groups.push([]);
+    groups.at(-1).push(node);
+  }
+  return groups;
+}
+
+/** Images in one box, with a play button on those that have a clip. */
+function mediaBox(nodes) {
+  for (const p of nodes) p.children = p.children.map((c) => (c.tagName === 'img' ? withClip(c) : c));
+  return box('div', ['media'], nodes);
+}
+
+/** A chapter (h2): its title and lead on the left, one column of topics (h3) on the right. */
+function chapter(nodes) {
+  const [lead, ...topics] = split(nodes, 'h3');
+  const leadMedia = lead.filter(isMedia);
+  const body = topics.map((topic) => {
+    const media = topic.filter(isMedia);
+    const text = topic.filter((n) => !isMedia(n));
+    return box('div', ['item'], media.length ? [...text, mediaBox(media)] : text);
+  });
+  if (leadMedia.length) body.unshift(mediaBox(leadMedia));
+  return box('section', ['chapter'], [
+    box('div', ['head', 'text'], lead.filter((n) => !leadMedia.includes(n))),
+    box('div', ['body'], body),
+  ]);
+}
+
 export default function rehypeSections() {
   return (tree) => {
-    const groups = [];
-    for (const node of tree.children) {
-      if (node.type !== 'element') continue;
-      if (node.tagName === 'h2' || !groups.length) groups.push([]);
-      groups.at(-1).push(node);
-    }
-    tree.children = groups.map((nodes) => {
-      const media = nodes.filter(isMedia);
-      const heading = nodes.filter((n) => n.tagName === 'h2');
-      const text = nodes.filter((n) => !isMedia(n) && n.tagName !== 'h2');
-      for (const p of media) p.children = p.children.map((c) => (c.tagName === 'img' ? withClip(c) : c));
-      return media.length
-        ? box('section', ['with-media'], [box('div', ['text'], [...heading, ...text]), box('div', ['media'], media)])
-        : box('section', ['text-only'], [...heading, box('div', ['text'], text)]);
-    });
+    const nodes = tree.children.filter((n) => n.type === 'element');
+    tree.children = split(nodes, 'h2').map(chapter);
   };
 }

@@ -9,6 +9,7 @@ export default {
         fg: '#e6e6e6',
         muted: '#a3a3a3',
         line: '#333333',
+        ember: '#f0a35e',
         crimson: '#f0523f',
       },
       fontFamily: {

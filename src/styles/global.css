@@ -42,6 +42,15 @@
     @apply mx-auto w-full max-w-[77.5rem] px-5;
   }
 
+  /* Title on the left, content on the right, like the game pages */
+  .home-row {
+    @apply grid gap-x-10 gap-y-5 border-t border-line pt-8 lg:grid-cols-[1fr_2fr];
+  }
+
+  .home-row > h2 {
+    @apply text-[1.75rem] font-bold leading-tight text-white;
+  }
+
   .link {
     @apply underline decoration-muted underline-offset-4 hover:decoration-fg;
   }

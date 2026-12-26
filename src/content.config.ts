@@ -7,6 +7,7 @@ const projects = defineCollection({
     z.object({
       title: z.string(),
       // One line under the title on the home page
+      tag: z.string().optional(),
       summary: z.string(),
       // Paragraph under the title on the game page
       intro: z.string().optional(),

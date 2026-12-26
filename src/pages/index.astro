@@ -23,43 +23,44 @@ const skills = [
 >
   <div class="wrap">
     <h1 class="sr-only">허서행 포트폴리오</h1>
-    <p class="mb-5">
+    <p class="mb-8 mt-6 max-w-[44rem] text-2xl font-bold leading-snug text-white">
       크로노 오디세이와 아키에이지 크로니클에서 스킬, 타격, 동기화와 전투 연출을 맡았습니다.
     </p>
     <GameGrid />
 
-    <section class="mt-20" aria-labelledby="career">
-      <h2 id="career" class="text-2xl font-bold">경력</h2>
-      <ol class="mt-5 grid gap-x-10 gap-y-6 sm:grid-cols-3">
+    <section class="home-row mt-20" aria-labelledby="career">
+      <h2 id="career">경력</h2>
+      <ol class="grid gap-y-6">
         {careers.map((c) => (
-          <li>
-            <h3 class="text-lg font-bold">{c.place}</h3>
-            <p class="text-muted">{c.period}</p>
-            <p class="mt-2">{c.role}</p>
+          <li class="grid gap-x-8 sm:grid-cols-[10rem_1fr]">
+            <p class="text-ember">{c.period}</p>
+            <div>
+              <h3 class="text-lg font-bold leading-normal text-white">{c.place}</h3>
+              <p class="mt-1">{c.role}</p>
+            </div>
           </li>
         ))}
       </ol>
     </section>
 
-    <div class="mt-20 grid gap-x-10 gap-y-16 sm:grid-cols-3">
-      <section class="sm:col-span-2" aria-labelledby="skills">
-        <h2 id="skills" class="text-2xl font-bold">기술</h2>
-        <dl class="mt-5 grid gap-y-2">
-          {skills.map((s) => (
-            <div class="grid grid-cols-[5rem_1fr]">
-              <dt class="text-muted">{s.label}</dt>
-              <dd>{s.items}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-      <section aria-labelledby="education">
-        <h2 id="education" class="text-2xl font-bold">학력과 자격증</h2>
-        <ul class="mt-5 grid gap-y-2">
-          <li>홍익대학교 산업디자인과 졸업</li>
-          <li>정보처리기사</li>
-        </ul>
-      </section>
-    </div>
+    <section class="home-row mt-12" aria-labelledby="skills">
+      <h2 id="skills">기술</h2>
+      <dl class="grid gap-y-3">
+        {skills.map((s) => (
+          <div class="grid gap-x-8 sm:grid-cols-[10rem_1fr]">
+            <dt class="text-ember">{s.label}</dt>
+            <dd>{s.items}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="home-row mt-12" aria-labelledby="education">
+      <h2 id="education">학력과 자격증</h2>
+      <ul class="grid gap-y-2">
+        <li>홍익대학교 산업디자인과 졸업</li>
+        <li>정보처리기사</li>
+      </ul>
+    </section>
   </div>
 </BaseLayout>

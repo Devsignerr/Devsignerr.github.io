@@ -1,6 +1,6 @@
 ---
 title: "크로노 오디세이"
-summary: "엔픽셀, 2021.12 – 2024.03. 전투 시스템과 스킬 툴을 맡았습니다."
+summary: "엔픽셀, 2021.12 – 2024.03. 채널링 스킬, 상하 조준과 락온, 몬스터 부위별 피격, Foot IK, 스킬 툴을 만들었습니다."
 order: 2
 kind: "work"
 cover: "../../assets/career/chrono-odyssey.jpg"

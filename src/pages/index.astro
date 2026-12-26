@@ -1,25 +1,6 @@
 ---
-import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GameGrid from '../components/GameGrid.astro';
-
-// `title` is the heading on the game page that the row links to
-const fixes = [
-  { game: 'archeage-chronicles', title: '돌진 스킬만 타격이 늦던 문제', fix: '이동할 경로를 앞질러 계산해 서버에 먼저 보냅니다.' },
-  { game: 'archeage-chronicles', title: '품질을 낮추면 보스 장판이 안 보이던 문제', fix: '장판 이펙트를 따로 분류해 개수 제한에 걸리지 않게 했습니다.' },
-  { game: 'archeage-chronicles', title: '프레임이 떨어지면 가드가 풀리던 문제', fix: '입력 구간이 22ms뿐이라 한 프레임에 지나가 버렸습니다.' },
-  { game: 'chrono-odyssey', title: '언덕에서 빗나가던 조준', fix: '충돌체까지 같이 돌려 위아래로도 조준됩니다.' },
-  { game: 'multiplayer-action-game', title: '던진 물건이 엉뚱한 데서 날아가던 문제', fix: '평균 핑을 재서 손에서 놓는 시점을 맞췄습니다.' },
-  { game: 'multiplayer-action-game', title: '기절이 풀렸는데 스킬이 아직 막고 있을 때', fix: '움직임을 막은 원인을 하나씩 따로 셉니다.' },
-];
-const games = await getCollection('projects');
-const rows = await Promise.all(
-  fixes.map(async (f) => {
-    const game = games.find((g) => g.id === f.game)!;
-    const slug = (await render(game)).headings.find((h) => h.text === f.title)?.slug;
-    return { ...f, name: game.data.title, filePath: game.filePath, href: `/projects/${f.game}${slug ? `#${slug}` : ''}` };
-  }),
-);
 
 const careers = [
   { period: '2026.03 – 현재', place: '엑스엘게임즈', role: '프로그램팀 전투파트. 아키에이지 크로니클의 전투와 이펙트' },
@@ -46,21 +27,6 @@ const skills = [
       크로노 오디세이와 아키에이지 크로니클에서 스킬, 타격, 동기화와 전투 연출을 맡았습니다.
     </p>
     <GameGrid />
-
-    <section class="mt-20" aria-labelledby="fixes">
-      <h2 id="fixes" class="text-2xl font-bold">고친 문제</h2>
-      <ul class="mt-5 border-b border-line">
-        {rows.map((r) => (
-          <li class="border-t border-line">
-            <a href={r.href} class="group grid gap-x-6 py-3.5 lg:grid-cols-[5fr_6fr_2fr]">
-              <h3 class="font-bold group-hover:underline">{r.title}</h3>
-              <p>{r.fix}</p>
-              <p class="text-muted lg:text-right" data-edit-file={r.filePath}>{r.name}</p>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
 
     <section class="mt-20" aria-labelledby="career">
       <h2 id="career" class="text-2xl font-bold">경력</h2>

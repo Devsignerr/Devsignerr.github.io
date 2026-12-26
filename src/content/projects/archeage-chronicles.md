@@ -1,6 +1,6 @@
 ---
 title: "아키에이지 크로니클"
-summary: "엑스엘게임즈, 2026.03 – 현재. 전투와 이펙트를 맡고 있습니다."
+summary: "엑스엘게임즈, 2026.03 – 현재. 스킬과 투사체의 지연 보정, 타격 연출, 이펙트 최적화, 배경팀용 물리 배치 툴을 만들었습니다."
 order: 1
 kind: "work"
 cover: "../../assets/career/archeage-chronicles.jpg"

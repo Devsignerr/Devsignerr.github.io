@@ -39,7 +39,10 @@ const tokenUrl =
   const result = document.querySelector<HTMLElement>('#result')!;
 
   // Already signed in
-  if (localStorage.getItem(TOKEN_KEY)) location.replace('/');
+  if (localStorage.getItem(TOKEN_KEY)) {
+    sessionStorage.setItem('site-editor-on', '1');
+    location.replace('/');
+  }
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -51,6 +54,7 @@ const tokenUrl =
       // Creating an unused blob proves the token can write, without changing the site
       await github.api('/git/blobs', { method: 'POST', body: { content: 'ok', encoding: 'utf-8' } });
       localStorage.setItem(TOKEN_KEY, token);
+      sessionStorage.setItem('site-editor-on', '1');
       location.href = '/';
     } catch (error) {
       result.textContent = error instanceof TypeError ? '인터넷 연결과 열쇠를 확인해 주세요.' : (error as Error).message.replace('로그아웃한 뒤 새 열쇠를', '새 열쇠를');

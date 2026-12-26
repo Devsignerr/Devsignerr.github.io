@@ -34,6 +34,7 @@ ui.innerHTML = `
     <button id="undo">되돌리기</button>
     <button id="publish" class="main">사이트에 올리기</button>
     <button id="cancel" hidden>취소</button>
+    <button id="exit">수정 끝내기</button>
     <button id="logout">로그아웃</button>
   </div>
   <input id="file" type="file" accept="image/*" hidden />`;
@@ -290,6 +291,12 @@ $('cancel').addEventListener('click', () => {
   confirming = null;
   say(HELP);
   refresh();
+});
+
+$('exit').addEventListener('click', () => {
+  if (count()) return say('아직 올리지 않은 수정이 있습니다. 올리거나 되돌린 뒤 끝내 주세요.', true);
+  sessionStorage.removeItem('site-editor-on');
+  location.reload();
 });
 
 $('logout').addEventListener('click', () => {

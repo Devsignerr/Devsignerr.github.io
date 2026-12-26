@@ -50,8 +50,21 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     </main>
     <Footer />
     <script>
-      // The editor is downloaded only in a browser where the owner signed in at /edit
-      if (localStorage.getItem('site-editor-token') && !location.pathname.startsWith('/edit')) import('../editor/client.js');
+      // Only a browser where the owner signed in at /edit gets the button and the editor
+      if (localStorage.getItem('site-editor-token') && !location.pathname.startsWith('/edit')) {
+        if (sessionStorage.getItem('site-editor-on')) import('../editor/client.js');
+        else {
+          const button = document.createElement('button');
+          button.textContent = '수정';
+          button.className = 'fixed bottom-4 right-4 z-50 h-11 border border-muted bg-panel px-5 font-semibold text-fg hover:bg-fg hover:text-canvas';
+          button.addEventListener('click', () => {
+            sessionStorage.setItem('site-editor-on', '1');
+            button.remove();
+            import('../editor/client.js');
+          });
+          document.body.append(button);
+        }
+      }
     </script>
   </body>
 </html>
